@@ -1,0 +1,8 @@
+.viewed__section .section__title {
+  text-transform: uppercase;
+  font-size: clamp(1.125rem, 1.0931372549rem + 0.1307189542vw, 1.25rem);
+  font-weight: 600 !important;
+  line-height: 120%; /* 24px */
+}
+
+/*# sourceMappingURL=style.css.map */

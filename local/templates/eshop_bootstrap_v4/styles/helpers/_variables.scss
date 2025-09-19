@@ -1,0 +1,62 @@
+@use 'functions' as *;
+
+:root {
+  --color-light: #FFFFFF;
+  --color-light-F5: #f5f5f5;
+  --color-dark: #1C1D1D;
+
+  --border-red: #FC312D;
+  --color-btn-red: #FC3F2D;
+
+  --color-light-gray: #ECECEC;
+  --color-light-gray-74: #747474;
+  --color-light-gray-DE: #DEDEDE;
+  --color-dark-gray: #242424;
+  --color-gray: #6B6B6B;
+  --color-gray-88: #888888;
+
+
+
+  --General-Black: #1F1F1F;
+  --Content-Brand-Text-primary: #DE1200;
+
+
+
+
+  --Content-Neutral-border: #E3E3E3;
+  --Content-Neutral-Background-light: #FAFAFA;
+
+  --color-text: var(--color-dark);
+  --color-bg: var(--color-light);
+
+  --color-accent: #999999;
+
+  --link-hover: #212529;
+
+
+  --border-xs: 0.5px solid var(--Content-Neutral-border);
+  --border: 1px solid var(--color-gray);
+  --border-light: 1px solid var(--color-light-gray-DE);
+  --border-light-2: 2px solid var(--color-light-gray-DE);
+  --border-dark: 1px solid var(--color-dark-gray);
+  --border-width-s: 1px solid var(--color-light);
+
+  --border-radius-xxl: 18px;
+  --border-radius-l: 5px;
+  --border-radius-m: 3px;
+
+  --shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+
+  --font-family: 'Monserrat', sans-serif;
+
+  --container-width: #{fluid-to-laptop(1600, 1280)};
+  --container-padding-x: 16px;
+
+  --section-padding-y: #{fluid(75, 40)};
+
+  --transition-duration: 0.2s;
+  --transition-duration-longer: 0.4s;
+
+  --100vw: calc(100vw - var(--scrollbar-width));
+
+}

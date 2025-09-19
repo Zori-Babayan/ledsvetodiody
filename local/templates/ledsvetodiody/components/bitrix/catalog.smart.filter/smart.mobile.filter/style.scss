@@ -1,0 +1,458 @@
+@use "../../../../styles/helpers" as *;
+
+
+.smart-filter {
+  border: var(--border-light);
+  border-radius: var(--border-radius-l);
+
+  @include dark-team {
+    border: var(--border-dark);
+  }
+
+  &_filter-title {
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    padding: 30px;
+    background-color: var(--color-light-gray);
+  }
+
+  @media (max-width: 1023px) {
+    padding: 15px 15px 0px 15px;
+  }
+
+  &_title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 10px;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &-icon {
+      svg {
+        transform: rotate(180deg);
+        transition-duration: var(--transition-duration);
+      }
+    }
+  }
+
+  &-parameters-box {
+    padding: 20px 30px 20px;
+
+    .bx_filter_block_expanded {
+      display: none;
+      padding-top: 10px;
+    }
+
+    &.bx-active {
+
+      display: flex;
+      flex-direction: column;
+
+      .bx_filter_block_expanded {
+        display: block;
+        padding-top: 10px;
+      }
+
+      .smart-filter_title {
+        margin-bottom: 10px;
+
+        &-icon {
+          svg {
+            transform: rotate(0deg);
+            transition-duration: var(--transition-duration);
+          }
+        }
+      }
+    }
+  }
+
+  &_label {
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: var(--color-light-gray);
+    border-radius: var(--border-radius-l);
+
+    &.disabled{
+
+    }
+
+    @include dark-team{
+      background-color: var(--color-dark-gray);
+    }
+
+    &.checked{
+      background-color: var(--color-dark-gray);
+      color: var(--color-light-gray);
+
+      @include dark-team{
+        background-color: var(--color-light-gray);
+        color: var(--color-dark-gray);
+      }
+    }
+  }
+
+  // case PRICE & NUMBERS
+  &-digits {
+    display: flex;
+    justify-content: space-between;
+
+    input {
+
+      width: 48%;
+      text-align: end;
+      padding-right: 15px;
+      background: #fff;
+      border: none;
+      height: 40px;
+      border: var(--border-light);
+      border-radius: var(--border-radius-l);
+
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        display: none; /* <- Crashes Chrome on hover */
+
+        -webkit-appearance: none;
+        margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+
+      }
+    }
+  }
+
+  // case RADIO
+  &_radio {
+    input {
+      display: none;
+      position: absolute;
+      left: -9999999999px;
+    }
+
+    label {
+      height: 30px;
+      line-height: 30px;
+      margin: 0ex 3px 3px 0px;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0px 12px;
+      background: #fff;
+      color: var(--c0);
+    }
+
+    input:checked + label {
+      background: var(--c0);
+      color: #ffffff;
+    }
+  }
+
+  // case CHECKBOX
+  &_checkbox {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    input {
+      display: none;
+      position: absolute;
+      left: -9999999999px;
+    }
+
+    label {
+      display: flex;
+
+      /*span {
+        width: calc(100% - 18px);
+        padding-left: 7px;
+        text-transform: lowercase;
+
+        &:first-letter {
+          text-transform: uppercase;
+        }
+      }*/
+
+      i {
+        width: 17px;
+        position: relative;
+        bottom: -4px;
+        height: 17px;
+        background: url("images/checkbox2.svg") no-repeat;
+        background-position: bottom;
+      }
+    }
+
+    input:checked + label {
+      i {
+        background-position: top;
+      }
+    }
+  }
+
+  // BUTTONS BY RESULT
+  &_bottons {
+    margin: 10px 0px 30px 0px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    @media (max-width: 1023px) {
+      margin: 0px 15px 15px 15px;
+      // you can style it for mobile
+    }
+
+    input {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    input#set_filter {
+      background: var(--color-light-gray);
+      border: var(--border-light);
+      border-radius: var(--border-radius-l);
+      color: var(--color-dark);
+      height: 45px;
+
+      &:hover {
+        background: var(--color-bg);
+
+        @include dark-team {
+          color: var(--color-light);
+        }
+
+      }
+    }
+
+    input#del_filter {
+      background: none;
+      color: #888;
+      height: 45px;
+      margin-top: 10px;
+      border: none;
+    }
+  }
+
+  // RESULT POPAP
+  &-container-modef {
+    position: relative;
+    width: 100%;
+    display: block;
+    clear: both;
+  }
+  &-popup-result {
+    position: fixed;
+    left: 20px; /* Изменено на left */
+    bottom: 20px;
+    z-index: 1000;
+    width: 170px;
+    min-height: 57px;
+    line-height: 22px;
+    padding: 6px 20px 6px 20px;
+    box-shadow: 0px 0px 10px #999;
+    background: var(--color-bg);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    /* Кнопка закрытия */
+    .close-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      &::before, &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--color-text);
+      }
+
+      &::before {
+        transform: rotate(45deg);
+      }
+
+      &::after {
+        transform: rotate(-45deg);
+      }
+    }
+
+    @media (max-width: 1023px) {
+      display: none !important;
+    }
+
+    a {
+      color: var(--c4);
+      text-decoration: underline;
+      display: block;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0px 4px 15px rgba(153, 153, 153, 0.4);
+    }
+
+    /* Класс для скрытия виджета */
+    &.hidden {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+
+//  TRACK FOR TYPE NUMBER (не стал вносить в общий блок так проще верстается)
+.smart-filter {
+  &-slider-track-container {
+    overflow: hidden;
+    padding: 20px 10px 10px 10px;
+  }
+
+  &-slider-track {
+    position: relative;
+    height: 4px;
+    border-radius: 2px;
+    background: #E1E1E1;
+  }
+
+  &-slider-ruler {
+    position: absolute;
+    top: -6px;
+    width: 1px;
+    height: 17px;
+    background: #a2bfc7;
+  }
+
+  &-slider-ruler span {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    display: block;
+    margin-left: -50px;
+    width: 100px;
+    color: #000;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  &-slider-range {
+    z-index: 50;
+  }
+
+  &-slider-range,
+  &-slider-price-bar,
+  &-slider-price-bar-vd,
+  &-slider-price-bar-vn,
+  &-slider-price-bar-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+
+  &-slider-price-bar-v {
+    background: var(--color-gray);
+  }
+
+  &-slider-handle {
+    position: absolute;
+    top: 100%;
+    margin-top: -9px;
+    width: 15px;
+    z-index: 100;
+    height: 15px;
+    background: var(--color-light-gray);
+    box-shadow: 0 0 9px 0 #00000026;
+    border-radius: 100%;
+  }
+
+  &-slider-handle:hover {
+    cursor: grab;
+    z-index: 110;
+  }
+
+  &-slider-handle:active {
+    cursor: grabbing;
+    z-index: 110;
+  }
+
+  &-slider-handle.left {
+    left: 0;
+    margin-left: -5px;
+  }
+
+  &-slider-handle.right {
+    right: 0;
+    margin-right: -5px;
+  }
+}
+
+
+// FILTER ON MOBILE ===============================
+.mobile_filter {
+  &_button {
+    display: none;
+    @media (max-width: 1023px) {
+      display: block;
+      width: 100%;
+      top: 10px;
+      background: var(--c0);
+      border-radius: 2px;
+      color: #ff0000;
+      border: none;
+      height: 45px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &_panel {
+    @media (max-width: 1023px) {
+      position: fixed;
+      overflow-y: scroll;
+      width: 270px;
+      height: 100vh;
+      background: var(--c3);
+      top: 0;
+      left: -270px;
+      z-index: 1000;
+      transition: var(--animation1);
+    }
+
+    &_show {
+      left: 0;
+      background: var(--color-light);
+      & form{
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    &_over {
+      @media (max-width: 1023px) {
+        position: fixed;
+        transition: var(--animation1);
+        width: 100%;
+        height: 100vh;
+        left: 0;
+        top: 0;
+        display: none;
+        z-index: 900;
+        background: rgba(0, 0, 0, 0.7);
+        &_show {
+          display: block;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+@use "../../../../styles/helpers" as *;
+
+.bx-subscribe {
+  margin: 10px 0;
+
+  @include mobile-s {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.bx-subscribe div.bx-block-title {
+  font-family: var(--ui-font-family-secondary, var(--ui-font-family-open-sans));
+  font-weight: var(--ui-font-weight-semi-bold, 600);
+  color: #343434;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.bx-subscribe-desc {
+  color: #aaa;
+  font-size: 12px;
+  position: relative;
+  margin-top: -5px;
+  margin-bottom: 3px;
+}
+
+.bx-subscribe .bx-form-control {
+  position: relative;
+  display: block;
+  width: fluid-to-laptop(317, 200);
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #F8FAFC;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  box-shadow: none !important;
+  -webkit-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+  transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+
+  @include mobile-s {
+    height: 40px;
+    width: 100%;
+  }
+}
+
+.bx-ios .bx-subscribe .bx-form-control {
+  /* Fix of input shadow for IOS browsers. */
+  background-image: -webkit-linear-gradient(#f8fafc 0%, #f8fafc 100%);
+  background-image: linear-gradient(#f8fafc 0%, #f8fafc 100%);
+}
+
+.btn-subscribe {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  background: var(--color-btn-red);
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  border-radius: 8px;
+  line-height: 30px;
+  height: 40px;
+  padding: 5px 25px 5px 25px;
+  vertical-align: middle;
+  outline: none;
+  -webkit-transition: width 5s linear;
+  -moz-transition: width 5s linear;
+  -ms-transition: width 5s linear;
+  -o-transition: width 5s linear;
+  transition: background-color 0.3s ease;
+
+  @include mobile-s {
+    width: 100%;
+    justify-content: center;
+  }
+
+  &::after {
+    --size: 24px;
+    width: var(--size);
+    height: var(--size);
+    content: "";
+    flex-shrink: 0;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(/images/arrow-right.svg);
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+  }
+
+  @include hover {
+    background: var(--theme-b-link-hover);
+
+    &::after {
+      transform: translateX(10px); /* Сдвигаем стрелку вправо */
+    }
+  }
+}
+
+.btn-subscribe span {
+  display: block;
+}
+
+.btn-subscribe.send {
+  padding: 5px 40px;
+  -webkit-animation-name: MeilSend;
+  animation-name: MeilSend;
+  -webkit-animation-duration: .5s;
+  animation-duration: .5s;
+  outline: none;
+  color: #fff;
+}
+
+.btn-subscribe:hover, .btn-subscribe:active {
+  color: #fff;
+}
+
+.btn-subscribe.send:before {
+  width: 0;
+  background-position: 100px 50%;
+  -webkit-animation-name: MeilSendButton;
+  animation-name: MeilSendButton;
+  -webkit-animation-duration: .5s;
+  animation-duration: .5s;
+}
+
+@keyframes MeilSend {
+  0% {
+    padding: 5px 60px 5px 20px
+  }
+  100% {
+    padding: 5px 40px
+  }
+}
+
+@-webkit-keyframes MeilSend {
+  0% {
+    padding: 5px 60px 5px 20px
+  }
+  100% {
+    padding: 5px 40px
+  }
+}
+
+@keyframes MeilSendSpan {
+  0% {
+    color: transparent;
+  }
+  100% {
+    color: #fff;
+  }
+}
+
+@-webkit-keyframes MeilSendSpan {
+  0% {
+    color: transparent;
+  }
+  100% {
+    color: #fff;
+  }
+}
+
+@keyframes MeilSendButton {
+  0% {
+    width: 40px;
+    background-position: 50%
+  }
+  100% {
+    width: 0;
+    background-position: 100px 50%
+  }
+}
+
+@-webkit-keyframes MeilSendButton {
+  0% {
+    width: 40px;
+    background-position: 50%
+  }
+  100% {
+    width: 0;
+    background-position: 100px 50%
+  }
+}
+
+.bx_subscribe_response_container {
+  padding: 40px;
+  color: #35414E;
+}
+
+.bx_subscribe_checkbox_container {
+  line-height: 16px;
+  font-size: 13px;
+  margin-bottom: 3px;
+  vertical-align: middle;
+  color: #aaa;
+}
+
+.bx-sender-subscribe-agreement .main-user-consent-request a {
+  font: 11px/10px var(--ui-font-family-secondary, var(--ui-font-family-open-sans));
+  font-weight: var(--ui-font-weight-regular, 400);
+}

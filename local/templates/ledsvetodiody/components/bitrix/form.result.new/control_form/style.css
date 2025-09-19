@@ -1,0 +1,77 @@
+.control-form {
+  background-color: var(--color-bg);
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+}
+
+.control_form-form .control_form__title {
+  color: var(--color-text);
+  padding-bottom: 25px;
+  font-weight: 600;
+}
+.control_form-form .control_form__subtitle {
+  font-size: 15px;
+}
+.control_form-form .control_form__box {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  width: 70%;
+}
+.control_form-form .control_form__cell {
+  display: flex;
+  flex-direction: row;
+  column-gap: 20px;
+}
+.control_form-form .control_form__cell.list {
+  padding: 25px 0;
+}
+.control_form-form .control_form__cell .field__control.textarea {
+  height: -webkit-fill-available;
+  resize: none;
+}
+.control_form-form .control_form__action {
+  display: flex;
+  justify-content: center;
+}
+.control_form-form .control_form__action .button {
+  background: none;
+  padding: 18px 55px;
+  color: var(--color-dark);
+  border: var(--border);
+  cursor: pointer;
+}
+html.is-dark-theme .control_form-form .control_form__action .button {
+  color: var(--color-light);
+  border: var(--border-light-2);
+}
+@media (any-hover: hover) {
+  html.is-dark-theme .control_form-form .control_form__action .button:hover {
+    color: var(--color-dark);
+    background-color: var(--color-light);
+  }
+}
+@media (any-hover: none) {
+  html.is-dark-theme .control_form-form .control_form__action .button:active {
+    color: var(--color-dark);
+    background-color: var(--color-light);
+  }
+}
+@media (any-hover: hover) {
+  .control_form-form .control_form__action .button:hover {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+@media (any-hover: none) {
+  .control_form-form .control_form__action .button:active {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+.control_form-form .control_form__action .button:active {
+  transform: translateY(3px);
+}
+
+/*# sourceMappingURL=style.css.map */

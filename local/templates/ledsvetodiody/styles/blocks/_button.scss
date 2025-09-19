@@ -1,0 +1,151 @@
+@use '../helpers' as *;
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  padding: 20px 52px;
+  border: var(--border);
+  white-space: nowrap;
+  border-radius: var(--border-radius-l);
+
+  @include hover {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  &__sort {
+
+    &-container {
+      display: flex;
+      column-gap: 16px;
+    }
+
+    &--list {
+      display: flex;
+      gap: 15px;
+    }
+
+    &--item {
+      background: var(--color-light);
+      border: var(--border-light);
+      padding: 14px 25px;
+      width: max-content;
+
+      &.active {
+
+        background: var(--color-light-gray);
+        box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+        border: none;
+        pointer-events: none;
+        cursor: default;
+      }
+    }
+  }
+
+  &__quick-view-btn {
+    opacity: 0;
+    visibility: hidden;
+    display: inline-flex;
+    justify-content: center;
+    background: rgba(28, 29, 29, 0.4);
+    border: none;
+    white-space: nowrap;
+    border-radius: var(--border-radius-l);
+    color: var(--color-light);
+    padding: 10px 30px;
+    @include abs-center;
+    top: 80%;
+    z-index: 15;
+    transition-duration: var(--transition-duration);
+
+    @include hover {
+      color: var(--color-light);;
+    }
+  }
+
+  &__basket{
+    background: var(--color-light);
+    padding: 10px 52px;
+  }
+
+  &__news{
+    padding: 10px 20px;
+
+    &.arrow-left{
+      padding-left: 30px;
+      border: none;
+      background: none;
+      color: var(--color-text);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        border-left: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-50%) rotate(45deg);
+        transition-duration: var(--transition-duration);
+      }
+
+      @include hover{
+        &::before {
+          left: 13px;
+        }
+      }
+    }
+  }
+}
+
+
+/* Фиксированная кнопка */
+.scroll-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  width: 50px;
+  height: 50px;
+  background: rgba(28, 29, 29, 0.3);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease,
+          background 0.3s ease,
+          transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  & svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+    path{
+      color: var(--color-light);
+    }
+  }
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @include hover {
+    transition-duration: var(--transition-duration);
+    background: var(--color-accent);
+    transform: scale(1.1);
+
+    svg {
+      transform: translateY(-3px);
+    }
+  }
+}

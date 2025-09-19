@@ -1,0 +1,52 @@
+@use "../../../../styles/helpers" as *;
+
+.section-catalog {
+  & .grid {
+    /* display: grid;
+     grid-template-columns: 25% auto;
+     column-gap: fluid(55, 20);*/
+    display: flex;
+    width: 100%;
+    column-gap: fluid(50, 20);
+
+    @include tablet {
+      flex-direction: column;
+    }
+
+    .catalog__filter {
+      width: 25%;
+    }
+
+    .catalog__body {
+      &-content {
+        flex: 1;
+
+        @include mobile {
+          display: flex;
+          flex-direction: column;
+          row-gap: fluid(50, 30);
+        }
+      }
+
+      &-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        @include mobile {
+          flex-direction: column;
+          row-gap: 10px;
+        }
+      }
+
+      &-items-count {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 125%; /* 20px */
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+
+

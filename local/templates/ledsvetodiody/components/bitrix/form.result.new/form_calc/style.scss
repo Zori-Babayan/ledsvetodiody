@@ -1,0 +1,59 @@
+@use "../../../../styles/helpers" as *;
+
+
+.calc-form {
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+  background: rgba(28, 29, 29, 0.95);
+  padding-left: 0;
+  border-radius: var(--border-radius-l);
+
+  &__body {
+    display: grid;
+    grid-template-columns: repeat(1, 32% 1fr);
+
+  }
+
+  &__inner {
+    & img {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+  }
+
+  &__title {
+    color: var(--color-light);
+    padding-bottom: 30px;
+  }
+
+  &__action {
+    display: flex;
+    justify-content: center;
+
+    & .button {
+      background: none;
+      padding: 15px 50px;
+      color: var(--color-light);
+      border: var(--border-light-2);
+      cursor: pointer;
+      @include hover {
+        color: var(--color-dark);
+        background-color: var(--color-light);
+        border-color: var(--color-light);
+      }
+
+      &:active {
+        transform: translateY(3px);
+      }
+    }
+  }
+
+  &__success{
+    padding-left: 35px;
+  }
+}

@@ -1,0 +1,119 @@
+@use "../../../../../../../styles/helpers" as *;
+
+
+.services {
+  &__description {
+    padding-top: fluid(40, 16);
+    font-max-size: fluid(22, 15);
+  }
+
+  &__hr {
+    height: 1px;
+    border: none;
+    background-color: var(--color-light-D7);
+    margin: fluid(64, 32) 0;
+  }
+}
+
+.howToWork {
+  max-width: 1030px;
+  margin: 0 auto;
+
+  &__title {
+    font-weight: 600 !important;
+    line-height: 120%; /* 38.4px */
+    letter-spacing: -0.32px;
+    text-align: center;
+  }
+
+  &__list {
+    --columns: 2;
+
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    column-gap: fluid(12, 5);
+    row-gap: 8px;
+    padding-top: 15px;
+    justify-items: center;
+
+    @include mobile {
+      --columns: 1;
+    }
+
+
+  }
+
+  &__item {
+    &:before {
+      @include visually-hidden;
+    }
+  }
+
+  &__card {
+    background-color: var(--color-light-gray);
+    border: var(--border-light);
+    border-radius: var(--border-radius-xl);
+
+    @include dark-team{
+      background-color: var(--color-dark-gray);
+      border: var(--border-dark);
+    }
+
+    &-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(255, 133, 10, 0.20) 0%, rgba(255, 133, 10, 0.20) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    &-image {
+      width: 100%;
+      max-height: 760px;
+
+      @include mobile {
+        max-height: 100%;
+      }
+
+      &-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+      }
+    }
+
+    &-icon {
+      path{
+        stroke: var(--color-text);
+      }
+    }
+
+    &-info {
+      display: flex;
+      align-items: center;
+      padding: fluid(30, 20) fluid(24, 15);
+      column-gap: fluid(16, 10);
+    }
+
+    &-num {
+      font-family: var();
+      font-size: fluid(101, 48);
+      font-weight: 600;
+      line-height: 100%; /* 101px */
+      letter-spacing: -1.01px;
+    }
+
+    &-description {
+      font-size: fluid(22, 18);
+      line-height: 128%; /* 28.16px */
+      letter-spacing: -0.22px;
+      color: var(--color-text);
+    }
+  }
+}

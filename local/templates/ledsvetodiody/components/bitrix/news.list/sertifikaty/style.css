@@ -1,0 +1,32 @@
+.certificates__list {
+  display: flex;
+  flex-direction: column;
+  row-gap: clamp(1.25rem, -1.875rem + 3.90625vw, 2.8125rem);
+}
+.certificates__item {
+  display: flex;
+  column-gap: clamp(0.9375rem, -0.9375rem + 2.34375vw, 1.875rem);
+}
+@media (width <= 767px) {
+  .certificates__item {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.certificates__item-image {
+  max-width: 200px;
+}
+.certificates__item-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 25px;
+}
+@media (width <= 767px) {
+  .certificates__item-body {
+    align-items: center;
+    row-gap: 25px;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */

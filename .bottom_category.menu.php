@@ -1,0 +1,67 @@
+<?
+$aMenuLinks = Array(
+	Array(
+		"Офисные", 
+		"/catalog/ofisnye/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Промышленные", 
+		"/catalog/promyshlennye/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Уличные", 
+		"/catalog/ulichnye/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Торговые", 
+		"/catalog/torgovye/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Модульные", 
+		"/catalog/modulnye/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Линейные", 
+		"/catalog/lineynye/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Аварийные", 
+		"/catalog/avariynye/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Трековые системы", 
+		"/catalog/trekovye-sistemy/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Споты и лампы", 
+		"/catalog/spoty-i-lampy/", 
+		Array(), 
+		Array(), 
+		"" 
+	)
+);
+?>

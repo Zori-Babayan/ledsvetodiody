@@ -1,0 +1,50 @@
+@use "../../../../styles/helpers" as *;
+
+.fast__order-form {
+  max-width: 530px !important;
+  padding: 40px !important;
+  width: 100%;
+  border-radius: var(--border-radius-l);
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+
+  &__title {
+    color: var(--color-dark);
+    padding-bottom: 30px;
+    font-weight: 600;
+  }
+
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+  }
+  &__success {
+    padding: 25px;
+  }
+
+  &__action {
+    display: flex;
+    justify-content: center;
+    padding-top: 25px;
+
+    & .button {
+      background: none;
+      padding: 10px 55px;
+      color: var(--color-dark);
+      border: var(--border);
+      cursor: pointer;
+      width: -webkit-fill-available;
+
+      @include hover {
+        color: var(--color-light);
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+
+      &:active {
+        transform: translateY(3px);
+      }
+    }
+  }
+
+}

@@ -1,0 +1,106 @@
+div.bx-system-auth-form span.bx-auth-secure {
+  background-color: #FFFAE3;
+  border: 1px solid #DEDBC8;
+  padding: 2px;
+  display: inline-block;
+  vertical-align: bottom;
+  margin-top: -1px;
+}
+
+div.bx-system-auth-form div.bx-auth-secure-icon {
+  background-image: url(images/sec.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 19px;
+  height: 18px;
+}
+
+div.bx-system-auth-form div.bx-auth-secure-unlock {
+  background-image: url(images/sec-unlocked.png);
+}
+
+#ajax-auth-form-popup-window {
+  width: 320px;
+  padding: 35px;
+  border-radius: var(--border-radius-l);
+  background-color: var(--color-bg);
+}
+#ajax-auth-form-popup-window table {
+  width: 100%;
+}
+#ajax-auth-form-popup-window .field__control .bg-1f, #ajax-auth-form-popup-window .field__control.bg-1f {
+  margin-bottom: 20px;
+  background: var(--color-light-1F);
+}
+#ajax-auth-form-popup-window .field__control .bg-1f::placeholder, #ajax-auth-form-popup-window .field__control.bg-1f::placeholder {
+  text-transform: uppercase;
+}
+#ajax-auth-form-popup-window .remember {
+  margin-bottom: 5px;
+}
+#ajax-auth-form-popup-window .remember td {
+  padding-right: 10px;
+}
+#ajax-auth-form-popup-window .remember .custom-checkbox {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+#ajax-auth-form-popup-window .remember .custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+#ajax-auth-form-popup-window .remember .custom-checkbox input:checked ~ .checkmark {
+  color: var(--color-text);
+}
+#ajax-auth-form-popup-window .remember .custom-checkbox .checkmark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #ccc;
+  text-align: center;
+  line-height: 20px;
+  font-size: 16px;
+  color: transparent;
+  transition: all 0.3s;
+}
+#ajax-auth-form-popup-window .remember, #ajax-auth-form-popup-window .registration {
+  display: block;
+  margin-top: 5px;
+}
+#ajax-auth-form-popup-window .forgot_password {
+  display: block;
+  margin-top: 10px;
+}
+#ajax-auth-form-popup-window .button {
+  width: 100%;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: var(--color-text);
+}
+html.is-dark-theme #ajax-auth-form-popup-window .button {
+  border: var(--border-light-2);
+  background-color: var(--color-bg);
+}
+#ajax-auth-form-popup-window .message {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  display: none;
+}
+#ajax-auth-form-popup-window .message.success {
+  display: block;
+  background-color: #dff0d8;
+  color: #3c763d;
+  border: 1px solid #d6e9c6;
+}
+#ajax-auth-form-popup-window .message.error {
+  display: block;
+  background-color: #f2dede;
+  color: #a94442;
+  border: 1px solid #ebccd1;
+}
+
+/*# sourceMappingURL=style.css.map */

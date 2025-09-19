@@ -1,0 +1,79 @@
+@use "../../../../styles/helpers" as *;
+
+.control-form{
+  background-color: var(--color-bg);
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+}
+.control_form-form {
+
+  & .control_form {
+    &__title {
+      color: var(--color-text);
+      padding-bottom: 25px;
+      font-weight: 600;
+    }
+    &__subtitle{
+      font-size: 15px;
+    }
+
+    &__box {
+      display: flex;
+      flex-direction: column;
+      row-gap: 20px;
+      width: 70%;
+    }
+
+
+
+    &__cell {
+      display: flex;
+      flex-direction: row;
+      column-gap: 20px;
+
+      &.list{
+        padding: 25px 0;
+      }
+
+      & .field__control.textarea{
+        height: -webkit-fill-available;
+        resize: none;
+      }
+    }
+
+    &__action {
+      display: flex;
+      justify-content: center;
+
+      & .button {
+        background: none;
+        padding: 18px 55px;
+        color: var(--color-dark);
+        border: var(--border);
+        cursor: pointer;
+
+        @include dark-team {
+          color: var(--color-light);
+          border: var(--border-light-2);
+          @include hover {
+            color: var(--color-dark);
+            background-color: var(--color-light);
+          }
+        }
+
+        @include hover {
+          color: var(--color-light);
+          background-color: var(--color-accent);
+          border-color: var(--color-accent);
+        }
+
+        &:active {
+          transform: translateY(3px);
+        }
+      }
+    }
+
+    &__success {
+
+    }
+  }
+}

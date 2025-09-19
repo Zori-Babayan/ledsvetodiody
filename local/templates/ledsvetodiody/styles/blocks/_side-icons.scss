@@ -1,0 +1,25 @@
+@use '../helpers' as *;
+
+.side-icons {
+  position: absolute;
+  right: 0;
+  padding: 4px 4px 0 0;
+
+  &__wrapper {
+    display: flex;
+    column-gap: 10px;
+  }
+
+  & .item-action {
+    &__button svg * {
+      stroke: var(--color-gray);
+    }
+
+    &__compare {
+      .compare-label {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+}

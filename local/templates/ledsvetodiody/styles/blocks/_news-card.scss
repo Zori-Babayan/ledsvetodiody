@@ -1,0 +1,75 @@
+@use '../helpers' as *;
+
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--border-light);
+  border-radius: var(--border-radius-l);
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+
+
+
+  @include hover {
+    box-shadow: none;
+    transition-duration: var(--transition-duration);
+  }
+
+  &__preview {
+    position: relative;
+  }
+
+  &__image {
+    width: 100%;
+    object-fit: cover;
+    max-height: 270px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+    padding: fluid(25, 15);
+  }
+
+  &__subtitle {
+    font-weight: 500;
+  }
+
+  &__title {
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    height: 54px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__description {
+    color: var(--color-gray);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__date {
+    color: var(--color-light-gray-74);
+  }
+
+  &__link {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+html.is-dark-theme {
+  .news-card {
+    border: none;
+    background-color: var(--color-bg);
+  }
+}

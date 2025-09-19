@@ -1,0 +1,104 @@
+@use '../helpers' as *;
+
+.section {
+  &:has(.contact_page) {
+    padding-bottom: 0;
+  }
+}
+
+.contact_page {
+  display: grid;
+  row-gap: 25px;
+
+  & .icon {
+    &:before {
+      filter: brightness(0) invert(0);
+    }
+
+    &--position {
+      padding-bottom: 25px;
+    }
+
+    @include dark-team {
+      &:before {
+        filter: unset;
+      }
+    }
+  }
+
+  &-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    row-gap: 25px;
+
+    &--top {
+      display: flex;
+    }
+  }
+
+  &-formContainer {
+    display: flex;
+    justify-content: center;
+
+    & div:first-child {
+      width: 100%;
+      max-width: 570px;
+    }
+  }
+
+  .top {
+    &__right-list {
+      display: grid;
+      row-gap: 20px;
+    }
+
+    &__right-item {
+      &::before{
+        content: none;
+      }
+    }
+  }
+
+  & .title {
+    font-weight: 700;
+    text-transform: uppercase;
+    padding-bottom: 25px;
+  }
+
+  &-details {
+    tr td {
+      &:nth-child(1) {
+        padding-left: 0;
+      }
+
+      &:nth-child(2) {
+        color: var(--color-text);
+      }
+    }
+  }
+
+  @include tablet-above {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 55px;
+  }
+}
+
+.contact_map {
+  position: relative;
+  width: 100%;
+  margin-top: 75px;
+  padding: 75px 0;
+}
+
+
+.contact_map-bg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  background-color: var(--color-light-1F);
+  transform: translateX(-50%);
+  z-index: -1;
+}

@@ -1,0 +1,14 @@
+@use "../../../../styles/helpers" as *;
+
+
+.viewed__section{
+
+  & .section{
+    &__title{
+      text-transform: uppercase;
+      font-size: fluid(20,18);
+      font-weight: 600 !important;
+      line-height: 120%; /* 24px */
+    }
+  }
+}

@@ -1,0 +1,52 @@
+.fast__order-form {
+  max-width: 530px !important;
+  padding: 40px !important;
+  width: 100%;
+  border-radius: var(--border-radius-l);
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+}
+.fast__order-form__title {
+  color: var(--color-dark);
+  padding-bottom: 30px;
+  font-weight: 600;
+}
+.fast__order-form__cell {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+.fast__order-form__success {
+  padding: 25px;
+}
+.fast__order-form__action {
+  display: flex;
+  justify-content: center;
+  padding-top: 25px;
+}
+.fast__order-form__action .button {
+  background: none;
+  padding: 10px 55px;
+  color: var(--color-dark);
+  border: var(--border);
+  cursor: pointer;
+  width: -webkit-fill-available;
+}
+@media (any-hover: hover) {
+  .fast__order-form__action .button:hover {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+@media (any-hover: none) {
+  .fast__order-form__action .button:active {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+.fast__order-form__action .button:active {
+  transform: translateY(3px);
+}
+
+/*# sourceMappingURL=style.css.map */

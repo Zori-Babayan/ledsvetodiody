@@ -1,0 +1,25 @@
+.section-catalog__header {
+  display: flex;
+  flex-direction: column;
+  row-gap: 30px;
+  padding-bottom: 45px;
+}
+.section-catalog__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.section-catalog__item {
+  display: flex;
+  border: var(--border-light);
+  border-radius: var(--border-radius-l);
+  padding: 20px 30px;
+  text-transform: uppercase;
+}
+.section-catalog__link {
+  display: flex;
+  align-items: center;
+  column-gap: 15px;
+}
+
+/*# sourceMappingURL=style.css.map */

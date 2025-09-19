@@ -1,0 +1,77 @@
+@use '../helpers' as *;
+
+.catalog__items {
+  &--grid {
+    --columns: 3;
+
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: 6px;
+    padding-top: 15px;
+    justify-items: center;
+
+    &.coll-4 {
+      --columns: 4;
+      grid-template-columns: repeat(var(--columns), 1fr);
+
+      @include tablet {
+        --columns: 2;
+      }
+      @include mobile {
+        --columns: 1;
+      }
+    }
+
+    &.coll-5 {
+      --columns: 5;
+      grid-template-columns: repeat(var(--columns), 1fr);
+
+      @include laptop {
+        --columns: 4;
+      }
+      @include tablet {
+        --columns: 3;
+      }
+      @include mobile {
+        --columns: 2;
+      }
+      @include mobile-s {
+        --columns: 1;
+      }
+    }
+
+    @include tablet {
+      --columns: 2;
+    }
+    @include mobile {
+      --columns: 1;
+    }
+
+    & .product-card {
+      border: var(--border-xs);
+      background: var(--Content-Neutral-Background-light);
+      border-radius: var(--border-radius-xxl);
+    }
+  }
+}
+
+
+.main-catalog {
+  & .catalog__items {
+    &--grid {
+      @include laptop {
+        --columns: 2;
+      }
+      @include tablet {
+        --columns: 3;
+      }
+      @include mobile {
+        --columns: 2;
+      }
+
+      @include mobile-s{
+        --columns: 1;
+      }
+    }
+  }
+}

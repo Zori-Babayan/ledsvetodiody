@@ -1,0 +1,25 @@
+@use "../../../../styles/helpers" as *;
+
+.viewed-slider {
+  /*padding-inline: 50px;*/
+  position: relative;
+
+  .news-slider__nav {
+    z-index: +200;
+  }
+
+  .news-card {
+    &__image {
+      width: 100%;
+      object-fit: scale-down;
+      height: fluid(250, 150);
+      @include mobile {
+        width: 90%;
+        margin: 0 auto;
+        object-fit: contain;
+      }
+    }
+
+  }
+}
+

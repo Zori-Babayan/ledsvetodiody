@@ -1,0 +1,107 @@
+.services__description {
+  padding-top: clamp(1rem, 0.6176470588rem + 1.568627451vw, 2.5rem);
+  font-max-size: clamp(0.9375rem, 0.8259803922rem + 0.4575163399vw, 1.375rem);
+}
+.services__hr {
+  height: 1px;
+  border: none;
+  background-color: var(--color-light-D7);
+  margin: clamp(2rem, 1.4901960784rem + 2.091503268vw, 4rem) 0;
+}
+
+.howToWork {
+  max-width: 1030px;
+  margin: 0 auto;
+}
+.howToWork__title {
+  font-weight: 600 !important;
+  line-height: 120%; /* 38.4px */
+  letter-spacing: -0.32px;
+  text-align: center;
+}
+.howToWork__list {
+  --columns: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  column-gap: clamp(0.3125rem, 0.2009803922rem + 0.4575163399vw, 0.75rem);
+  row-gap: 8px;
+  padding-top: 15px;
+  justify-items: center;
+}
+@media (width <= 767px) {
+  .howToWork__list {
+    --columns: 1;
+  }
+}
+.howToWork__item:before {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  clip-path: inset(100%) !important;
+  clip: rect(0 0 0 0) !important;
+  overflow: hidden !important;
+}
+.howToWork__card {
+  background-color: var(--color-light-gray);
+  border: var(--border-light);
+  border-radius: var(--border-radius-xl);
+}
+html.is-dark-theme .howToWork__card {
+  background-color: var(--color-dark-gray);
+  border: var(--border-dark);
+}
+.howToWork__card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(255, 133, 10, 0.2) 0%, rgba(255, 133, 10, 0.2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.howToWork__card-image {
+  width: 100%;
+  max-height: 760px;
+}
+@media (width <= 767px) {
+  .howToWork__card-image {
+    max-height: 100%;
+  }
+}
+.howToWork__card-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+}
+.howToWork__card-icon path {
+  stroke: var(--color-text);
+}
+.howToWork__card-info {
+  display: flex;
+  align-items: center;
+  padding: clamp(1.25rem, 1.0906862745rem + 0.6535947712vw, 1.875rem) clamp(0.9375rem, 0.7941176471rem + 0.5882352941vw, 1.5rem);
+  column-gap: clamp(0.625rem, 0.5294117647rem + 0.3921568627vw, 1rem);
+}
+.howToWork__card-num {
+  font-family: var();
+  font-size: clamp(3rem, 2.1556372549rem + 3.4640522876vw, 6.3125rem);
+  font-weight: 600;
+  line-height: 100%; /* 101px */
+  letter-spacing: -1.01px;
+}
+.howToWork__card-description {
+  font-size: clamp(1.125rem, 1.0612745098rem + 0.2614379085vw, 1.375rem);
+  line-height: 128%; /* 28.16px */
+  letter-spacing: -0.22px;
+  color: var(--color-text);
+}
+
+/*# sourceMappingURL=style.css.map */

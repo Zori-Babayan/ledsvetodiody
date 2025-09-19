@@ -1,0 +1,56 @@
+.calc-form {
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+  background: rgba(28, 29, 29, 0.95);
+  padding-left: 0;
+  border-radius: var(--border-radius-l);
+}
+.calc-form__body {
+  display: grid;
+  grid-template-columns: repeat(1, 32% 1fr);
+}
+.calc-form__inner img {
+  height: 100%;
+  object-fit: cover;
+}
+.calc-form__cell {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+.calc-form__title {
+  color: var(--color-light);
+  padding-bottom: 30px;
+}
+.calc-form__action {
+  display: flex;
+  justify-content: center;
+}
+.calc-form__action .button {
+  background: none;
+  padding: 15px 50px;
+  color: var(--color-light);
+  border: var(--border-light-2);
+  cursor: pointer;
+}
+@media (any-hover: hover) {
+  .calc-form__action .button:hover {
+    color: var(--color-dark);
+    background-color: var(--color-light);
+    border-color: var(--color-light);
+  }
+}
+@media (any-hover: none) {
+  .calc-form__action .button:active {
+    color: var(--color-dark);
+    background-color: var(--color-light);
+    border-color: var(--color-light);
+  }
+}
+.calc-form__action .button:active {
+  transform: translateY(3px);
+}
+.calc-form__success {
+  padding-left: 35px;
+}
+
+/*# sourceMappingURL=style.css.map */

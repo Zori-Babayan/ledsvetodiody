@@ -1,0 +1,52 @@
+@use '../helpers' as *;
+
+.novelties-card {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  row-gap: 20px;
+  height: 100%;
+
+  &__preview {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 190px;
+  }
+
+
+  &__image {
+    /*width: 100%;*/
+    object-fit: contain;
+    border-radius: 5px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+  }
+
+  &__subtitle {
+    font-weight: 500;
+  }
+
+  &__title {
+    font-weight: 700;
+    text-transform: uppercase;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Максимум 2 строки */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  &__description {
+    color: var(--color-light-gray-74);
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Максимум 3 строки */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1; /* Занимает оставшееся место */
+  }
+}

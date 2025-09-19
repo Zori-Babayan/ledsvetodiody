@@ -1,0 +1,21 @@
+.viewed-slider {
+  /*padding-inline: 50px;*/
+  position: relative;
+}
+.viewed-slider .news-slider__nav {
+  z-index: 200;
+}
+.viewed-slider .news-card__image {
+  width: 100%;
+  object-fit: scale-down;
+  height: clamp(9.375rem, 7.7818627451rem + 6.5359477124vw, 15.625rem);
+}
+@media (width <= 767px) {
+  .viewed-slider .news-card__image {
+    width: 90%;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,59 @@
+@use "../../../../styles/helpers" as *;
+
+
+.contact_page-form {
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+  padding: 40px;
+  border-radius: var(--border-radius-l);
+
+  & .contact_page {
+
+    &__title {
+      color: var(--color-text);
+      padding-bottom: 30px;
+      font-weight: 600;
+    }
+
+    &__cell {
+      display: flex;
+      flex-direction: column;
+      row-gap: 20px;
+    }
+
+    &__action {
+      display: flex;
+      justify-content: center;
+
+      & .button {
+        background: none;
+        padding: 10px 55px;
+        color: var(--color-dark);
+        border: var(--border);
+        cursor: pointer;
+
+        @include dark-team {
+          color: var(--color-light);
+          border: var(--border-light-2);
+          @include hover {
+            color: var(--color-dark);
+            background-color: var(--color-light);
+          }
+        }
+
+        @include hover {
+          color: var(--color-light);
+          background-color: var(--color-accent);
+          border-color: var(--color-accent);
+        }
+
+        &:active {
+          transform: translateY(3px);
+        }
+      }
+    }
+
+    &__success {
+
+    }
+  }
+}

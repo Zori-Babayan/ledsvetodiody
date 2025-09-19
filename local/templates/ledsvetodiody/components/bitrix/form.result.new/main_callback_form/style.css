@@ -1,0 +1,52 @@
+.callback-form {
+  max-width: 530px;
+  padding: 40px;
+  width: 100%;
+  border-radius: var(--border-radius-l);
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
+}
+.callback-form__title {
+  color: var(--color-dark);
+  padding-bottom: 30px;
+  font-weight: 600;
+}
+.callback-form__cell {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+.callback-form__success {
+  padding: 25px;
+}
+.callback-form__action {
+  display: flex;
+  justify-content: center;
+  padding-top: 25px;
+}
+.callback-form__action .button {
+  background: none;
+  padding: 10px 55px;
+  color: var(--color-dark);
+  border: var(--border);
+  cursor: pointer;
+  width: -webkit-fill-available;
+}
+@media (any-hover: hover) {
+  .callback-form__action .button:hover {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+@media (any-hover: none) {
+  .callback-form__action .button:active {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+.callback-form__action .button:active {
+  transform: translateY(3px);
+}
+
+/*# sourceMappingURL=style.css.map */

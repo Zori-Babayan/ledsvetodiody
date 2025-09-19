@@ -1,0 +1,252 @@
+.top-menu {
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 8px 0;
+  font-family: Arial, sans-serif;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  &__links, &__buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  // City selector - "Не определено"
+  .prmn-cmngr {
+    &__content {
+      display: flex;
+      align-items: center;
+    }
+
+    &__city {
+      display: flex;
+      align-items: center;
+      color: #333;
+      text-decoration: none;
+      gap: 5px;
+      font-size: 13px;
+
+      &:hover {
+        color: #0066cc;
+      }
+    }
+
+    .fa-map-marker {
+      color: #888;
+      font-size: 14px;
+    }
+  }
+
+  // Main navigation
+  .top-links {
+    position: relative;
+
+    // Burger button (hidden by default)
+    &__burger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+      font-size: 20px;
+      padding: 5px 10px;
+
+      @media (max-width: 767px) {
+        display: block;
+      }
+    }
+
+    // Navigation list
+    &__ul {
+      display: flex;
+      gap: 5px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      @media (max-width: 767px) {
+        position: fixed;
+        top: 45px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none;
+
+        &.active {
+          display: flex;
+        }
+      }
+    }
+
+    &__li {
+      @media (min-width: 768px) {
+        &:hover {
+          background-color: #f0f0f0;
+        }
+      }
+    }
+
+    &__a {
+      display: block;
+      padding: 8px 15px;
+      color: #333;
+      text-decoration: none;
+      font-size: 13px;
+      white-space: nowrap;
+
+      &:hover {
+        color: #0066cc;
+      }
+
+      @media (max-width: 767px) {
+        padding: 10px 20px;
+      }
+    }
+  }
+
+  // Buttons (Избранное, Сравнение, Личный кабинет)
+  &__btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #333;
+    font-size: 13px;
+    padding: 5px 10px;
+    white-space: nowrap;
+
+    &:hover {
+      color: #0066cc;
+    }
+
+    &-text {
+      @media (max-width: 480px) {
+        display: none;
+      }
+    }
+
+    .fa {
+      font-size: 14px;
+    }
+  }
+
+  // Badges
+  .uni-badge {
+    background-color: #d9534f;
+    color: white;
+    border-radius: 10px;
+    padding: 0 5px;
+    font-size: 11px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 3px;
+  }
+
+  // Account dropdown
+  #account {
+    position: relative;
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      padding: 5px 0;
+      min-width: 160px;
+      background: white;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      display: none;
+
+      &.show {
+        display: block;
+      }
+
+      li {
+        a {
+          display: flex;
+          align-items: center;
+          padding: 5px 15px;
+          color: #333;
+          text-decoration: none;
+          font-size: 13px;
+          gap: 8px;
+
+          &:hover {
+            color: #0066cc;
+            background-color: #f0f0f0;
+          }
+
+          .fa {
+            width: 14px;
+            font-size: 12px;
+            color: #666;
+          }
+        }
+      }
+    }
+  }
+}
+
+.top-menu__buttons,
+.top-menu__account:not(.status-1),
+.top-menu__wishlist:not(.status-1),
+.top-menu__compare:not(.status-1) {
+  display: none
+}
+
+@media (max-width: 1200px) {
+  .top-menu__buttons,
+  .top-menu__account.status-2 {
+    display: block;
+  }
+}
+
+// Mobile adaptations
+@media (max-width: 767px) {
+  .top-menu {
+    position: relative;
+    padding: 5px 0;
+
+    .container {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    &__links {
+      order: 2;
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    &__buttons {
+      order: 3;
+      width: 100%;
+      justify-content: space-around;
+      padding-top: 5px;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 5px;
+    }
+
+    .prmn-cmngr {
+      order: 1;
+      flex-grow: 1;
+    }
+  }
+}

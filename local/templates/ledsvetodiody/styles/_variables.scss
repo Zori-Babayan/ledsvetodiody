@@ -1,0 +1,72 @@
+@use "helpers" as *;
+
+:root {
+  --color-light: #FFFFFF;
+  --color-light-1F: #F1F1F1;
+  --color-light-D7: #D7D8D9;
+  --color-dark: #1C1D1D;
+
+  --color-light-gray: #ECECEC;
+  --color-light-gray-74: #747474;
+  --color-light-gray-DE: #DEDEDE;
+  --color-dark-gray: #242424;
+  --color-dark-gray-97: #979899;
+  --color-gray: #6C6C6C;
+  --color-gray-88: #888888;
+
+  --color-text: var(--color-dark);
+  --color-bg: var(--color-light);
+
+  --color-accent: #999999;
+  --Accent-green-text: #00856A;
+
+  --border: 2px solid var(--color-dark);
+  --border-light: 1px solid var(--color-light-gray-DE);
+  --border-light-2: 2px solid var(--color-light-gray-DE);
+  --border-dark: 1px solid var(--color-dark-gray);
+  --border-width-s: 1px solid var(--color-light);
+  --border-xs: 0.5px solid var(--color-light-D7);
+
+
+  --border-radius-xl: 10px;
+  --border-radius-l: 5px;
+  --border-radius-m: 3px;
+
+  --shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+
+  --font-family: 'Monserrat', sans-serif;
+
+  --container-width: #{fluid-to-laptop(1600, 1280)};
+  --container-padding-x: 16px;
+
+  --section-padding-y: #{fluid(75, 40)};
+
+  --transition-duration: 0.2s;
+  --transition-duration-longer: 0.4s;
+
+  --100vw: calc(100vw - var(--scrollbar-width));
+
+}
+
+html.is-dark-theme {
+  --color-text: var(--color-light);
+  --color-bg: var(--color-dark);
+
+  .about__section,
+  .sales__section {
+    background-color: var(--color-bg);
+  }
+
+  .header-slider,
+  .catalog-section,
+  .novelties__section,
+  .news__section,
+  .smart-filter_filter-title {
+    background-color: var(--color-dark-gray);
+  }
+}
+
+body {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
