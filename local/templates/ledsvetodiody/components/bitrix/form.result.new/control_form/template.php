@@ -74,10 +74,31 @@ if ($arResult["isFormErrors"] == "Y"):?><?= $arResult["FORM_ERRORS_TEXT"]; ?><? 
 
         <div class="control_form__cell field">
             <textarea name="form_textarea_29" cols="40" placeholder="ТЕКСТ СООБЩЕНИЯ.." rows="5"
-                      class="field__control textarea bg-1f"></textarea>
+                      class="field__control textarea bg-1f" required></textarea>
         </div>
 
     </div>
+
+    <?
+    if ($arResult["isUseCaptcha"] == "Y") {
+        ?>
+        <div class="control_form__cell list captcha">
+            <div class="control_form__cell field">
+                <input type="text" name="captcha_word" size="30" maxlength="50" value="" class="field__control bg-1f"
+                       placeholder="<?= GetMessage("FORM_CAPTCHA_FIELD_TITLE") ?>" required
+                />
+            </div>
+            <div class="control_form__cell field">
+                <input type="hidden" name="captcha_sid"
+                       value="<?= htmlspecialcharsbx($arResult["CAPTCHACode"]); ?>"/><img
+                        src="/bitrix/tools/captcha.php?captcha_sid=<?= htmlspecialcharsbx($arResult["CAPTCHACode"]); ?>"
+                        width="180" height="40" alt=""/>
+            </div>
+        </div>
+
+        <?
+    } // isUseCaptcha
+    ?>
     <div class="control_form__action">
         <input class="button" type="submit" name="web_form_submit" value="ОТПРАВИТЬ ЗАЯВКУ">
     </div>

@@ -631,7 +631,8 @@ $templateData = array(
                     <!--<div class="close-btn"></div>-->
                     <? echo GetMessage("CT_BCSF_FILTER_COUNT", array("#ELEMENT_COUNT#" => '<span id="modef_num">' . intval($arResult["ELEMENT_COUNT"]) . '</span>')); ?>
                     <br/>
-                    <a href="<? echo $arResult["FILTER_URL"] ?>" target=""><? echo GetMessage("CT_BCSF_FILTER_SHOW") ?></a>
+                    <br/>
+                    <a class="button btn-dark" href="<? echo $arResult["FILTER_URL"] ?>" target=""><? echo GetMessage("CT_BCSF_FILTER_SHOW") ?></a>
                 </div>
             </div>
         </form>

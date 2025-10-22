@@ -33,7 +33,7 @@ body {
   background-color: var(--color-bg);
   overflow-x: hidden;
 
-  @include dark-team{
+  @include dark-team {
     color: var(--color-light-gray);
   }
 }
@@ -241,14 +241,34 @@ blockquote {
   background-color: var(--color-light-gray);
   padding-top: 1em;
   padding-bottom: 1em;
-  margin-left: 40px;  /* Отступ слева для визуального выделения */
+  margin-left: 40px; /* Отступ слева для визуального выделения */
   padding-right: 40px; /* В некоторых браузерах может быть 0 */
   padding-left: 10px; /* Дополнительный отступ в некоторых случаях */
   border-left: 2px solid #ccc; /* В Firefox есть серая граница слева */
-  color: var(--color-text);        /* Текст может быть темно-серым */
+  color: var(--color-text); /* Текст может быть темно-серым */
   font-style: italic; /* Курсив в некоторых браузерах (например, Chrome) */
 
-  @include dark-team{
+  @include dark-team {
     background-color: var(--color-dark-gray);
+  }
+}
+
+form .captcha {
+  display: flex;
+  padding: 25px 0;
+  column-gap: 25px;
+
+  & .control_form__cell:first-child{
+    flex: 1;
+
+    @include mobile{
+      width: 100%;
+    }
+  }
+
+  @include  mobile{
+    flex-direction: column-reverse !important;
+    row-gap: 25px;
+    align-items: center;
   }
 }

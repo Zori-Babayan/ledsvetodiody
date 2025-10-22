@@ -64,23 +64,24 @@ if ($arResult["isFormErrors"] == "Y"):?><?= $arResult["FORM_ERRORS_TEXT"]; ?><? 
         </div>
     </div>
 
+
     <?
     if ($arResult["isUseCaptcha"] == "Y") {
         ?>
-        <div>
-            <b><?= GetMessage("FORM_CAPTCHA_TABLE_TITLE") ?></b>
-        </div>
-        <tr>
-            <td>&nbsp;</td>
-            <td><input type="hidden" name="captcha_sid"
+        <div class="captcha">
+            <div class="control_form__cell field">
+                <input type="text" name="captcha_word" size="30" maxlength="50" value="" class="field__control bg-1f"
+                       placeholder="<?= GetMessage("FORM_CAPTCHA_FIELD_TITLE") ?>" required
+                />
+            </div>
+            <div class="control_form__cell field">
+                <input type="hidden" name="captcha_sid"
                        value="<?= htmlspecialcharsbx($arResult["CAPTCHACode"]); ?>"/><img
                         src="/bitrix/tools/captcha.php?captcha_sid=<?= htmlspecialcharsbx($arResult["CAPTCHACode"]); ?>"
-                        width="180" height="40" alt=""/></td>
-        </tr>
-        <tr>
-            <td><?= GetMessage("FORM_CAPTCHA_FIELD_TITLE") ?><?= $arResult["REQUIRED_SIGN"]; ?></td>
-            <td><input type="text" name="captcha_word" size="30" maxlength="50" value="" class="field__control"/></td>
-        </tr>
+                        width="180" height="40" alt=""/>
+            </div>
+        </div>
+
         <?
     } // isUseCaptcha
     ?>

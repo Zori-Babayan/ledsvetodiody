@@ -17,10 +17,23 @@
   row-gap: 20px;
   width: 70%;
 }
+@media (width <= 767px) {
+  .control_form-form .control_form__box {
+    width: 100%;
+  }
+}
 .control_form-form .control_form__cell {
   display: flex;
   flex-direction: row;
   column-gap: 20px;
+}
+@media (width <= 767px) {
+  .control_form-form .control_form__cell {
+    flex-direction: column;
+    align-items: center;
+    row-gap: 25px;
+    width: 100%;
+  }
 }
 .control_form-form .control_form__cell.list {
   padding: 25px 0;

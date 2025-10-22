@@ -80,7 +80,7 @@ $arUrlRewrite=array (
     'PATH' => '/novosti/index.php',
     'SORT' => 100,
   ),
-  20 => 
+  22 => 
   array (
     'CONDITION' => '#^/catalog/#',
     'RULE' => '',

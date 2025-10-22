@@ -640,6 +640,8 @@
 					BX.addCustomEvent('onCatalogDeleteCompare', BX.proxy(this.checkDeletedCompare, this));
 				}
 			}
+
+			this.initCompareState();
 		},
 
 		initConfig: function()
@@ -3030,7 +3032,7 @@
 			}
 		},
 
-		compare: function(event)
+		/*compare: function(event)
 		{
 			var checkbox = this.obCompare.querySelector('[data-entity="compare-checkbox"]'),
 				target = BX.getEventTarget(event),
@@ -3073,6 +3075,108 @@
 						? BX.proxy(this.compareResult, this)
 						: BX.proxy(this.compareDeleteResult, this)
 				});
+			}
+		},*/
+		// ▼▼▼ ДОБАВЛЯЕМ МЕТОД ИНИЦИАЛИЗАЦИИ СОСТОЯНИЯ ▼▼▼
+		initCompareState: function() {
+			if (!this.obCompare) return;
+
+			// ▼▼▼ ДАЕМ ВРЕМЯ BITRIX УСТАНОВИТЬ СОСТОЯНИЕ ▼▼▼
+			setTimeout(BX.proxy(function() {
+				var checkbox = this.obCompare.querySelector('[data-entity="compare-checkbox"]');
+				if (!checkbox) return;
+
+				console.log('Checkbox checked state:', checkbox.checked);
+
+				if (checkbox.checked) {
+					this.obCompare.classList.add('compare-active');
+
+					var svg = this.obCompare.querySelector('svg');
+					if (svg) {
+						svg.classList.add('compare-active-svg');
+					}
+
+					var parentCheckbox = this.obCompare.closest('.checkbox');
+					if (parentCheckbox) {
+						parentCheckbox.classList.add('active');
+					}
+				}
+			}, this), 2000); // Увеличиваем задержку до 2 секунд
+		},
+// ▲▲▲ КОНЕЦ ДОБАВЛЕНИЯ ▲▲▲
+
+		compare: function(event)
+		{
+			var checkbox = this.obCompare.querySelector('[data-entity="compare-checkbox"]'),
+				target = BX.getEventTarget(event),
+				checked = true;
+
+			if (checkbox)
+			{
+				checked = target === checkbox ? checkbox.checked : !checkbox.checked;
+			}
+
+			var url = checked ? this.compareData.compareUrl : this.compareData.compareDeleteUrl,
+				compareLink;
+
+			if (url)
+			{
+				if (target !== checkbox)
+				{
+					BX.PreventDefault(event);
+					this.setCompared(checked);
+				}
+
+				// Обновляем классы
+				if (this.obCompare) {
+					var parentCheckbox = this.obCompare.closest('.checkbox');
+
+					if (checked) {
+						this.obCompare.classList.add('compare-active');
+						if (parentCheckbox) {
+							parentCheckbox.classList.add('active');
+						}
+						var svg = this.obCompare.querySelector('svg');
+						if (svg) {
+							svg.classList.add('compare-active-svg');
+						}
+					} else {
+						this.obCompare.classList.remove('compare-active');
+						if (parentCheckbox) {
+							parentCheckbox.classList.remove('active');
+						}
+						var svg = this.obCompare.querySelector('svg');
+						if (svg) {
+							svg.classList.remove('compare-active-svg');
+						}
+					}
+				}
+
+				switch (this.productType)
+				{
+					case 0: // no catalog
+					case 1: // product
+					case 2: // set
+					case 7: // service
+						compareLink = url.replace('#ID#', this.product.id.toString());
+						break;
+					case 3: // sku
+						compareLink = url.replace('#ID#', this.offers[this.offerNum].ID);
+						break;
+				}
+
+				BX.ajax({
+					method: 'POST',
+					dataType: checked ? 'json' : 'html',
+					url: compareLink + (compareLink.indexOf('?') !== -1 ? '&' : '?') + 'ajax_action=Y',
+					onsuccess: checked
+						? BX.proxy(this.compareResult, this)
+						: BX.proxy(this.compareDeleteResult, this)
+				});
+
+				if (window.updateCompareCounter) {
+					setTimeout(window.updateCompareCounter, 500);
+				}
 			}
 		},
 

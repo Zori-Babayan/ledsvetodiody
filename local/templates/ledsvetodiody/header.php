@@ -120,6 +120,34 @@ $personalUrl = $isAuth ? SITE_DIR . "class='header__body--link' href='/personal/
 	false
 );*/ ?>
 
+<?
+function getCompareItemsCount() {
+    $count = 0;
+    $sessionKey = 'CATALOG_COMPARE_LIST';
+
+    if (isset($_SESSION[$sessionKey]) && is_array($_SESSION[$sessionKey])) {
+        foreach ($_SESSION[$sessionKey] as $iblockId => $iblockData) {
+            // Проверяем разные возможные структуры
+            if (isset($iblockData['ITEMS']) && is_array($iblockData['ITEMS'])) {
+                $count += count($iblockData['ITEMS']);
+            }
+            // Если товары хранятся напрямую в инфоблоке
+            elseif (is_array($iblockData)) {
+                foreach ($iblockData as $key => $value) {
+                    if (is_numeric($key) && $key > 0 && is_array($value)) {
+                        $count++;
+                    }
+                }
+            }
+        }
+    }
+
+    return $count;
+}
+
+$compareCount = getCompareItemsCount();
+?>
+
 
     <header class="header" data-js-overlay-menu>
         <div class="header__promo">
@@ -549,7 +577,7 @@ $personalUrl = $isAuth ? SITE_DIR . "class='header__body--link' href='/personal/
                 </div>
                 <ul class="header__body--list actions hidden-mobile-s">
                     <li class="header__body--item">
-                        <a class="header__body--link hidden-tablet" href="/catalog/compare.php">
+                        <a class="header__body--link hidden-tablet header__body--compare-link" href="/catalog/compare.php" id="compare-link">
                             <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
                                  xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 19L1 0.999999" stroke="white" stroke-linecap="round"/>
@@ -557,13 +585,101 @@ $personalUrl = $isAuth ? SITE_DIR . "class='header__body--link' href='/personal/
                                 <path d="M13 19L13 0.999999" stroke="white" stroke-linecap="round"/>
                                 <path d="M19 19V9" stroke="white" stroke-linecap="round"/>
                             </svg>
-                            <span class="icon icon--comparison">
+                            <span class="icon icon--comparison ">
                                 сравнение
-                                <? if ($itemCount > 0): ?>
-                                    <span class="compare-count"><?= $itemCount ?></span>
-                                <? endif ?>
+                                <?if ($compareCount > 0):?>
+                                    <span class="compare-count favorites_counter-badge" id="compare-counter"><?=$compareCount?></span>
+                                <?else:?>
+                                    <span class="compare-count favorites_counter-badge" id="compare-counter" style="display: none;"></span>
+                                <?endif;?>
                             </span>
                         </a>
+                        <!--<script>
+                            // Функция обновления счетчика
+                            function updateCompareCounter() {
+                                BX.ajax({
+                                    url: '/local/ajax/update_compare_count.php',
+                                    method: 'POST',
+                                    dataType: 'json',
+                                    data: {},
+                                    onsuccess: function(data) {
+                                        var counter = document.getElementById('compare-counter');
+                                        if (data.count > 0) {
+                                            counter.innerHTML = data.count;
+                                            counter.style.display = 'flex';
+                                        } else {
+                                            counter.style.display = 'none';
+                                        }
+                                    }
+                                });
+                            }
+
+                            // Обновляем при загрузке страницы и при событиях сравнения
+                            BX.ready(function() {
+                                // Слушаем события сравнения от Bitrix
+                                BX.addCustomEvent('onCatalogCompareChange', updateCompareCounter);
+
+                                // Также обновляем при клике на кнопки сравнения (на всякий случай)
+                                document.addEventListener('click', function(e) {
+                                    if (e.target.closest('[id*="compare"], [class*="compare"]')) {
+                                        setTimeout(updateCompareCounter, 500);
+                                    }
+                                });
+                            });
+                        </script>-->
+
+                        <script>
+                            // Функция обновления счетчика
+                            function updateCompareCounter() {
+                                BX.ajax({
+                                    url: '/local/ajax/update_compare_count.php',
+                                    method: 'POST',
+                                    dataType: 'json',
+                                    data: {},
+                                    onsuccess: function(data) {
+                                        var counter = document.getElementById('compare-counter');
+                                        if (counter) {
+                                            if (data.count > 0) {
+                                                counter.innerHTML = data.count;
+                                                counter.style.display = 'flex';
+                                            } else {
+                                                counter.style.display = 'none';
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+
+                            // Инициализация после загрузки DOM
+                            document.addEventListener('DOMContentLoaded', function() {
+                                // Обновляем при любом клике на элементах сравнения
+                                document.addEventListener('click', function(e) {
+                                    var target = e.target;
+
+                                    // Проверяем, кликнули ли на элемент сравнения
+                                    if (target.closest('[data-entity="compare-checkbox"]') ||
+                                        target.closest('[id*="COMPARE_LINK"]') ||
+                                        target.closest('[class*="compare"]') ||
+                                        target.type === 'checkbox' && target.getAttribute('data-entity') === 'compare-checkbox') {
+
+                                        // Даем время Bitrix обработать запрос
+                                        setTimeout(updateCompareCounter, 800);
+                                    }
+                                });
+
+                                // Также слушаем события Bitrix
+                                if (typeof BX !== 'undefined') {
+                                    BX.addCustomEvent('onCatalogCompareChange', updateCompareCounter);
+                                    BX.addCustomEvent('onCompareChange', updateCompareCounter);
+                                }
+
+                                // Периодическая проверка (на всякий случай)
+                                setInterval(updateCompareCounter, 10000);
+                            });
+
+                            // Вызываем при загрузке страницы
+                            updateCompareCounter();
+                        </script>
                     </li>
                     <li class="header__body--item visible-tablet">
                         <a class="header__body--link" href="">
@@ -742,16 +858,17 @@ $personalUrl = $isAuth ? SITE_DIR . "class='header__body--link' href='/personal/
 <? if ($CurDir === '/') { ?>
 <? } else { ?>
     <? $APPLICATION->IncludeComponent(
-        "bitrix:breadcrumb",
-        "breads",
-        array(
-            "START_FROM" => "0",    // Номер пункта, начиная с которого будет построена навигационная цепочка
-            "PATH" => "",    // Путь, для которого будет построена навигационная цепочка (по умолчанию, текущий путь)
-            "SITE_ID" => "-",    // Cайт (устанавливается в случае многосайтовой версии, когда DOCUMENT_ROOT у сайтов разный)
-            "HOME_TEXT" => "главная",
-        ),
-        false
-    ); ?>
+	"bitrix:breadcrumb", 
+	"breads", 
+	array(
+		"START_FROM" => "0",
+		"PATH" => "",
+		"SITE_ID" => "s1",
+		"HOME_TEXT" => "главная",
+		"COMPONENT_TEMPLATE" => "breads"
+	),
+	false
+); ?>
 <? } ?>
 
 <? if ($CurDir === '/' || (strpos($CurDir, '/catalog/') === 0)) { ?>

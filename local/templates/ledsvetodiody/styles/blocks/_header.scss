@@ -56,11 +56,12 @@
                   column-gap: 10px;
                 }
               }
-              &.basket{
+
+              &.basket {
                 display: flex;
                 column-gap: 10px;
 
-                & .basket_counter-badge{
+                & .basket_counter-badge {
                   right: -10px;
                 }
               }
@@ -177,7 +178,10 @@
         position: relative;
         display: inline-block;
         height: 20px;
+      }
 
+      & .favorites,
+      &.header__body--compare-link {
         .favorites_counter-badge {
           position: absolute;
           top: -5px;
@@ -204,6 +208,11 @@
             font-style: normal;
             line-height: 1;
           }
+        }
+      }
+      &.header__body--compare-link {
+        .favorites_counter-badge {
+          right: 15px;
         }
       }
 

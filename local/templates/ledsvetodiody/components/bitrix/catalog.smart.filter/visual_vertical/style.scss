@@ -967,11 +967,12 @@
 *
 */
 .bx_filter .bx_filter_popup_result {
-  position: fixed;
-  left: 20px; /* Изменено на left */
-  bottom: 20px;
-  z-index: 1000;
-  width: 170px;
+  position: absolute;
+  left: 20px; /* Изменено на left
+  bottom: 20px;*/
+  z-index: 99;
+  width: 255px;
+  text-align: center;
   min-height: 57px;
   line-height: 22px;
   padding: 6px 20px 6px 20px;
@@ -979,6 +980,29 @@
   background: var(--color-bg);
   border-radius: 8px;
   transition: all 0.3s ease;
+
+  & .button {
+    width: 100%;
+    padding: 10px;
+
+    background: var(--color-dark);
+    color: var(--color-light);
+
+    @include hover{
+      background: var(--color-light);
+      color: var(--color-dark);
+    }
+
+    @include dark-team{
+      background: var(--color-light);
+      color: var(--color-dark);
+
+      @include hover{
+        background: var(--color-dark);
+        color: var(--color-light);
+      }
+    }
+  }
 
   /* Кнопка закрытия */
   .close-btn {
@@ -1020,8 +1044,6 @@
 
   a {
     color: var(--c4);
-    text-decoration: underline;
-    display: block;
   }
 
   &:hover {
@@ -1060,7 +1082,7 @@
 }
 
 .bx_filter .bx_filter_popup_result.left {
-  right: 102%;
+  left: 102%;
 }
 
 .bx_filter .bx_filter_popup_result.right .arrow {

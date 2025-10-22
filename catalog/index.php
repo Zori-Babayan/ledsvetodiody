@@ -53,7 +53,7 @@ $APPLICATION->SetTitle("Каталог");
 		"DETAIL_SHOW_POPULAR" => "N",
 		"DETAIL_SHOW_SLIDER" => "N",
 		"DETAIL_SHOW_VIEWED" => "Y",
-		"DETAIL_STRICT_SECTION_CHECK" => "Y",
+		"DETAIL_STRICT_SECTION_CHECK" => "N",
 		"DETAIL_USE_COMMENTS" => "Y",
 		"DETAIL_USE_VOTE_RATING" => "Y",
 		"DISABLE_INIT_JS_IN_COMPONENT" => "N",
@@ -192,7 +192,7 @@ $APPLICATION->SetTitle("Каталог");
 		"USE_GIFTS_DETAIL" => "N",
 		"USE_GIFTS_MAIN_PR_SECTION_LIST" => "N",
 		"USE_GIFTS_SECTION" => "N",
-		"USE_MAIN_ELEMENT_SECTION" => "Y",
+		"USE_MAIN_ELEMENT_SECTION" => "N",
 		"USE_PRICE_COUNT" => "N",
 		"USE_PRODUCT_QUANTITY" => "Y",
 		"USE_SALE_BESTSELLERS" => "Y",
@@ -384,10 +384,10 @@ $APPLICATION->SetTitle("Каталог");
 		),
 		"SEF_URL_TEMPLATES" => array(
 			"sections" => "",
-			"section" => "#SECTION_CODE#/",
-			"element" => "#SECTION_CODE#/#ELEMENT_CODE#/",
+			"section" => "#SECTION_CODE_PATH#/",
+			"element" => "#SECTION_CODE_PATH#/#ELEMENT_CODE#/",
 			"compare" => "compare.php?action=#ACTION_CODE#",
-			"smart_filter" => "#SECTION_ID#/filter/#SMART_FILTER_PATH#/apply/",
+			"smart_filter" => "#SECTION_CODE_PATH#/filter/#SMART_FILTER_PATH#/apply/",
 		),
 		"VARIABLE_ALIASES" => array(
 			"compare" => array(

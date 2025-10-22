@@ -37,7 +37,7 @@
     background-color: var(--color-bg);
     border-radius: var(--border-radius-l);
 
-    @include dark-team{
+    @include dark-team {
       background-color: var(--color-dark-gray);
     }
 
@@ -49,7 +49,7 @@
         opacity: 1;
         visibility: visible;
 
-        @include dark-team{
+        @include dark-team {
           background: var(--color-dark);
         }
       }
@@ -60,16 +60,23 @@
     & .side-icons {
       top: 0;
       z-index: 15;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
   }
 
   &-rating {
+    top: 0;
+    z-index: +99;
+
     .iblock-vote {
       display: flex;
       column-gap: 6px;
       align-items: flex-start;
 
-      .vote-result{
+      .vote-result {
         line-height: 112%; /* 15.68px */
       }
     }

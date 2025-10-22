@@ -1,6 +1,6 @@
 .callback-form {
   max-width: 530px;
-  padding: 40px;
+  padding: clamp(0.9375rem, 0.5392156863rem + 1.6339869281vw, 2.5rem);
   width: 100%;
   border-radius: var(--border-radius-l);
   box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);

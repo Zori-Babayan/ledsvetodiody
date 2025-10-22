@@ -30,9 +30,12 @@ use Bitrix\Main\Localization\Loc;
 ?>
 
 <div class="product-item">
-    <? if ($itemHasDetailUrl): ?>
+    <a href="<?= $item['DETAIL_PAGE_URL'] ?>">
 
-<?/*
+
+        <? if ($itemHasDetailUrl): ?>
+
+        <? /*
 // Получаем элемент
 $res = CIBlockElement::GetList(
     array(),
@@ -49,8 +52,8 @@ if ($element = $res->GetNext()) {
 }*/
 
 
-?><!--<pre>
-    <?/*
+        ?><!--<pre>
+    <? /*
     $arFilter = Array("IBLOCK_ID"=>$item['IBLOCK_ID'], "ID"=>$item['ID']);
     $res = CIBlockElement::GetList(Array(), $arFilter); // с помощью метода CIBlockElement::GetList вытаскиваем все значения из нужного элемента
     if ($ob = $res->GetNextElement()){; // переходим к след элементу, если такой есть
@@ -58,84 +61,106 @@ if ($element = $res->GetNext()) {
 
         $arProps = $ob->GetProperties(); // свойства элемента
         print_r($arProps['SVETOVOY_POTOK_LM']['VALUE']);
-        */?><br><?/*
+        */ ?><br><? /*
         print_r($arProps['MOSHCHNOST_W']['VALUE']);
-    }*/?>
+    }*/ ?>
 </pre>-->
 
 
-
-
-    <div class="product-item-image-wrapper" data-entity="image-wrapper">
-        <div class="side-icons">
-            <div class="side-icons__wrapper">
-                <div class="item-action item-action__favorite">
-                    <button data-id="<?= $item['ID'] ?>" class="item-action__button bazarow_add_favor">
-                        <!--<svg fill="none" height="27" viewBox="0 0 25 26" width="26"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path d="M11.645 21.4107L11.6384 21.4071L11.6158 21.3949C11.5965 21.3844 11.5689 21.3693 11.5336 21.3496C11.4629 21.3101 11.3612 21.2524 11.233 21.1769C10.9765 21.0261 10.6132 20.8039 10.1785 20.515C9.31074 19.9381 8.15122 19.0901 6.9886 18.0063C4.68781 15.8615 2.25 12.6751 2.25 8.75C2.25 5.82194 4.7136 3.5 7.6875 3.5C9.43638 3.5 11.0023 4.29909 12 5.5516C12.9977 4.29909 14.5636 3.5 16.3125 3.5C19.2864 3.5 21.75 5.82194 21.75 8.75C21.75 12.6751 19.3122 15.8615 17.0114 18.0063C15.8488 19.0901 14.6893 19.9381 13.8215 20.515C13.3868 20.8039 13.0235 21.0261 12.767 21.1769C12.6388 21.2524 12.5371 21.3101 12.4664 21.3496C12.4311 21.3693 12.4035 21.3844 12.3842 21.3949L12.3616 21.4071L12.355 21.4107L12.3523 21.4121C12.1323 21.5289 11.8677 21.5289 11.6477 21.4121L11.645 21.4107Z"
-                                  stroke="#666666" stroke-linejoin="round"
-                                  stroke-width="1.5"></path>
-                        </svg>-->
-                    </button>
-                </div>
-
-                <div class="item-action item-action__compare">
+        <div class="product-item-image-wrapper" data-entity="image-wrapper">
+            <div class="side-icons">
+                <div class="product-item-rating">
                     <?
-                    $iblockid = $item['IBLOCK_ID'];
-                    $id = $item['ID'];
-                    $isCompared = isset($_SESSION["CATALOG_COMPARE_LIST"][$iblockid]["ITEMS"][$id]);
-                    ?>
-                    <input
-                            type="checkbox"
-                            id="compareid_<?= $item['ID'] ?>"
-                            onchange="compare_tov(<?= $item['ID'] ?>, '<?= addslashes($item['NAME']) ?>', '<?= $item['PREVIEW_PICTURE']['SRC'] ?>');"
-                        <?= $isCompared ? 'checked' : '' ?>
-                            class="compare-checkbox visually-hidden">
-                    <label for="compareid_<?= $item['ID'] ?>" class="compare-label">
-                        <svg width="22" height="22" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path class="compare-icon" d="M1 25L1 1" stroke="white" stroke-width="1.7"
-                                  stroke-linecap="round"/>
-                            <path class="compare-icon" d="M9 25L9 10.6" stroke="white" stroke-width="1.7"
-                                  stroke-linecap="round"/>
-                            <path class="compare-icon" d="M17 25V1" stroke="white" stroke-width="1.7"
-                                  stroke-linecap="round"/>
-                            <path class="compare-icon" d="M25 25V10.6" stroke="white" stroke-width="1.7"
-                                  stroke-linecap="round"/>
-                        </svg>
-                    </label>
+                    print_r($arParams['VOTE_DISPLAY_AS_RATING']);
+                    $APPLICATION->IncludeComponent(
+                        "bitrix:iblock.vote",
+                        "sections_vote",
+                        array('CUSTOM_SITE_ID' => $item['CUSTOM_SITE_ID'] ?? null,
+                            'IBLOCK_TYPE' => '1c_catalog',
+                            'IBLOCK_ID' => '7',
+                            'ELEMENT_ID' => $item['ID'],
+                            'ELEMENT_CODE' => '',
+                            'MAX_VOTE' => '5',
+                            'VOTE_NAMES' => array('1', '2', '3', '4', '5'),
+                            'SET_STATUS_404' => 'N',
+                            'DISPLAY_AS_RATING' => 'vote_avg',
+                        ),
+                        $component,
+                        array('HIDE_ICONS' => 'Y')
+                    ); ?>
                 </div>
+                <div class="side-icons__wrapper">
 
-                <style>
-                    /* Базовые стили */
-                    .compare-checkbox:checked + .compare-label .compare-icon {
-                        stroke: var(--color-gray);
-                        /* Красный цвет при активном состоянии */
-                        transition: stroke 0.3s ease;
-                    }
+                    <div class="item-action item-action__compare">
+                        <?
+                        $iblockid = $item['IBLOCK_ID'];
+                        $id = $item['ID'];
+                        $isCompared = isset($_SESSION["CATALOG_COMPARE_LIST"][$iblockid]["ITEMS"][$id]);
+                        ?>
+                        <input
+                                type="checkbox"
+                                id="compareid_<?= $item['ID'] ?>"
+                                onchange="compare_tov(<?= $item['ID'] ?>, '<?= addslashes($item['NAME']) ?>', '<?= $item['PREVIEW_PICTURE']['SRC'] ?>');"
+                            <?= $isCompared ? 'checked' : '' ?>
+                                class="compare-checkbox visually-hidden">
+                        <label for="compareid_<?= $item['ID'] ?>" class="compare-label">
+                            <svg width="22" height="22" viewBox="0 0 26 26" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path class="compare-icon" d="M1 25L1 1" stroke="white" stroke-width="1.7"
+                                      stroke-linecap="round"/>
+                                <path class="compare-icon" d="M9 25L9 10.6" stroke="white" stroke-width="1.7"
+                                      stroke-linecap="round"/>
+                                <path class="compare-icon" d="M17 25V1" stroke="white" stroke-width="1.7"
+                                      stroke-linecap="round"/>
+                                <path class="compare-icon" d="M25 25V10.6" stroke="white" stroke-width="1.7"
+                                      stroke-linecap="round"/>
+                            </svg>
+                        </label>
+                    </div>
 
-                    /* Альтернативный вариант с иконкой */
-                    .compare-label {
-                        cursor: pointer;
-                        display: inline-block;
-                    }
 
-                    .compare-checkbox:checked + .compare-label svg {
-                        /*filter: drop-shadow(0 0 2px rgba(255, 0, 0, 0.5));*/
-                    }
+                    <div class="item-action item-action__favorite">
+                        <button data-id="<?= $item['ID'] ?>" class="item-action__button bazarow_add_favor">
+                            <!--<svg fill="none" height="27" viewBox="0 0 25 26" width="26"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.645 21.4107L11.6384 21.4071L11.6158 21.3949C11.5965 21.3844 11.5689 21.3693 11.5336 21.3496C11.4629 21.3101 11.3612 21.2524 11.233 21.1769C10.9765 21.0261 10.6132 20.8039 10.1785 20.515C9.31074 19.9381 8.15122 19.0901 6.9886 18.0063C4.68781 15.8615 2.25 12.6751 2.25 8.75C2.25 5.82194 4.7136 3.5 7.6875 3.5C9.43638 3.5 11.0023 4.29909 12 5.5516C12.9977 4.29909 14.5636 3.5 16.3125 3.5C19.2864 3.5 21.75 5.82194 21.75 8.75C21.75 12.6751 19.3122 15.8615 17.0114 18.0063C15.8488 19.0901 14.6893 19.9381 13.8215 20.515C13.3868 20.8039 13.0235 21.0261 12.767 21.1769C12.6388 21.2524 12.5371 21.3101 12.4664 21.3496C12.4311 21.3693 12.4035 21.3844 12.3842 21.3949L12.3616 21.4071L12.355 21.4107L12.3523 21.4121C12.1323 21.5289 11.8677 21.5289 11.6477 21.4121L11.645 21.4107Z"
+                                      stroke="#666666" stroke-linejoin="round"
+                                      stroke-width="1.5"></path>
+                            </svg>-->
+                        </button>
+                    </div>
 
-                    /* Для анимации переключения */
-                    .compare-icon {
-                        transition: all 0.3s ease;
-                        stroke: var(--color-light-gray-DE);
-                    }
-                </style>
+
+                    <style>
+                        /* Базовые стили */
+                        .compare-checkbox:checked + .compare-label .compare-icon {
+                            stroke: var(--color-gray);
+                            /* Красный цвет при активном состоянии */
+                            transition: stroke 0.3s ease;
+                        }
+
+                        /* Альтернативный вариант с иконкой */
+                        .compare-label {
+                            cursor: pointer;
+                            display: inline-block;
+                        }
+
+                        .compare-checkbox:checked + .compare-label svg {
+                            /*filter: drop-shadow(0 0 2px rgba(255, 0, 0, 0.5));*/
+                        }
+
+                        /* Для анимации переключения */
+                        .compare-icon {
+                            transition: all 0.3s ease;
+                            stroke: var(--color-light-gray-DE);
+                        }
+                    </style>
+                </div>
             </div>
-        </div>
-        <a href="<?= $item['DETAIL_PAGE_URL'] ?>?quick_view=Y" class="button__quick-view-btn" data-fancybox
-           data-type="ajax" data-src="<?= $item['DETAIL_PAGE_URL'] ?>?quick_view=Y">Быстрый просмотр</a>
-        <? else: ?>
-        <span class="product-item-image-wrapper" data-entity="image-wrapper">
+            <!--<a href="<? /*= $item['DETAIL_PAGE_URL'] */ ?>?quick_view=Y" class="button__quick-view-btn" data-fancybox
+           data-type="ajax" data-src="<? /*= $item['DETAIL_PAGE_URL'] */ ?>?quick_view=Y">Быстрый просмотр</a>-->
+            <? else: ?>
+            <span class="product-item-image-wrapper" data-entity="image-wrapper">
             <? endif; ?>
             <span class="product-item-image-slider-slide-container slide" id="<?= $itemIds['PICT_SLIDER'] ?>"
                 <?= ($showSlider ? '' : 'style="display: none;"') ?>
@@ -214,67 +239,49 @@ if ($element = $res->GetNext()) {
         <?
     }
     ?>
-            <? if ($itemHasDetailUrl): ?>
-    </div>
-
-    <div class="product-item-body">
-
-
-        <? else: ?>
-            </span>
-        <? endif; ?>
-        <div class="product-item-rating">
-            <?
-            print_r($arParams['VOTE_DISPLAY_AS_RATING']);
-            $APPLICATION->IncludeComponent(
-                "bitrix:iblock.vote",
-                "sections_vote",
-                array('CUSTOM_SITE_ID' => $item['CUSTOM_SITE_ID'] ?? null,
-                    'IBLOCK_TYPE' => '1c_catalog',
-                    'IBLOCK_ID' => '7',
-                    'ELEMENT_ID' => $item['ID'],
-                    'ELEMENT_CODE' => '',
-                    'MAX_VOTE' => '5',
-                    'VOTE_NAMES' => array('1', '2', '3', '4', '5'),
-                    'SET_STATUS_404' => 'N',
-                    'DISPLAY_AS_RATING' => 'vote_avg',
-                ),
-                $component,
-                array('HIDE_ICONS' => 'Y')
-            );?>
-        </div>
-
-        <div class="product-item-title">
-            <? if ($itemHasDetailUrl): ?>
-            <a class="product-item-title-link h6" href="<?= $item['DETAIL_PAGE_URL'] ?>"
-               title="<?= $productTitle ?>">
-                <? endif; ?>
-                <?= mb_strlen($productTitle, 'UTF-8') > 55 ? mb_substr($productTitle, 0, 55, 'UTF-8') . '…' : $productTitle ?>
                 <? if ($itemHasDetailUrl): ?>
-            </a>
-        <? endif; ?>
+    </a>
+</div>
 
-            <span class="product-item-art">
+<div class="product-item-body">
+
+
+    <? else: ?>
+        </span>
+    <? endif; ?>
+
+
+    <div class="product-item-title">
+        <? if ($itemHasDetailUrl): ?>
+        <a class="product-item-title-link h6" href="<?= $item['DETAIL_PAGE_URL'] ?>"
+           title="<?= $productTitle ?>">
+            <? endif; ?>
+            <?= mb_strlen($productTitle, 'UTF-8') > 55 ? mb_substr($productTitle, 0, 55, 'UTF-8') . '…' : $productTitle ?>
+            <? if ($itemHasDetailUrl): ?>
+        </a>
+    <? endif; ?>
+
+        <span class="product-item-art">
                 арт. <span> <?= $item['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'] ?> </span>
 
                 </span>
-        </div>
-        <?
-        if (!empty($arParams['PRODUCT_BLOCKS_ORDER'])) {
-        foreach ($arParams['PRODUCT_BLOCKS_ORDER'] as $blockName) {
-        switch ($blockName) {
-        case 'price': ?>
+    </div>
+    <?
+    if (!empty($arParams['PRODUCT_BLOCKS_ORDER'])) {
+    foreach ($arParams['PRODUCT_BLOCKS_ORDER'] as $blockName) {
+    switch ($blockName) {
+    case 'price': ?>
 
-            <div class="product-item-info-container product-item-price-container" data-entity="price-block">
-                <?
-                if ($arParams['SHOW_OLD_PRICE'] === 'Y' && !empty($price)) {
-                    ?>
-                <span class="product-item-price-old" id="<?= $itemIds['PRICE_OLD'] ?>"
+        <div class="product-item-info-container product-item-price-container" data-entity="price-block">
+            <?
+            if ($arParams['SHOW_OLD_PRICE'] === 'Y' && !empty($price)) {
+                ?>
+            <span class="product-item-price-old" id="<?= $itemIds['PRICE_OLD'] ?>"
                             <?= ($price['RATIO_PRICE'] >= $price['RATIO_BASE_PRICE'] ? 'style="display: none;"' : '') ?>>
-                    <?= $price['PRINT_RATIO_BASE_PRICE'] ?>
-                    </span><?
-                } ?>
-                <span class="product-item-price-current h4" id="<?= $itemIds['PRICE'] ?>">
+                <?= $price['PRINT_RATIO_BASE_PRICE'] ?>
+                </span><?
+            } ?>
+            <span class="product-item-price-current h4" id="<?= $itemIds['PRICE'] ?>">
                         <?
                         if (!empty($price)) {
                             if ($arParams['PRODUCT_DISPLAY_MODE'] === 'N' && $haveOffers) {
@@ -293,40 +300,40 @@ if ($element = $res->GetNext()) {
                         ?>
                     </span>
 
-                <span class="product-item-price-inStock">в наличии</span>
-            </div>
-            <?
-            break;
+            <span class="product-item-price-inStock">в наличии</span>
+        </div>
+        <?
+        break;
 
-        case 'quantityLimit':
-            if ($arParams['SHOW_MAX_QUANTITY'] !== 'N') {
-                if ($haveOffers) {
-                    if ($arParams['PRODUCT_DISPLAY_MODE'] === 'Y') {
-                        ?>
-                        <div class="product-item-info-container product-item-hidden visually-hidden"
-                             id="<?= $itemIds['QUANTITY_LIMIT'] ?>"
-                             style="display: none;"
-                             data-entity="quantity-limit-block">
-                            <div class="product-item-info-container-title text-muted">
-                                <?= $arParams['MESS_SHOW_MAX_QUANTITY'] ?>:
-                                <span class="product-item-quantity text-dark" data-entity="quantity-limit-value"></span>
-                            </div>
+    case 'quantityLimit':
+        if ($arParams['SHOW_MAX_QUANTITY'] !== 'N') {
+            if ($haveOffers) {
+                if ($arParams['PRODUCT_DISPLAY_MODE'] === 'Y') {
+                    ?>
+                    <div class="product-item-info-container product-item-hidden visually-hidden"
+                         id="<?= $itemIds['QUANTITY_LIMIT'] ?>"
+                         style="display: none;"
+                         data-entity="quantity-limit-block">
+                        <div class="product-item-info-container-title text-muted">
+                            <?= $arParams['MESS_SHOW_MAX_QUANTITY'] ?>:
+                            <span class="product-item-quantity text-dark" data-entity="quantity-limit-value"></span>
                         </div>
-                        <?
-                    }
-                } else {
-                    if (
-                        $measureRatio
-                        && (float)$actualItem['CATALOG_QUANTITY'] > 0
-                        && $actualItem['CATALOG_QUANTITY_TRACE'] === 'Y'
-                        && $actualItem['CATALOG_CAN_BUY_ZERO'] === 'N'
-                    ) {
-                        ?>
-                        <div class="product-item-info-container product-item-hidden visually-hidden"
-                             id="<?= $itemIds['QUANTITY_LIMIT'] ?>">
-                            <div class="product-item-info-container-title text-muted">
-                                <?= $arParams['MESS_SHOW_MAX_QUANTITY'] ?>:
-                                <span class="product-item-quantity text-dark" data-entity="quantity-limit-value">
+                    </div>
+                    <?
+                }
+            } else {
+                if (
+                    $measureRatio
+                    && (float)$actualItem['CATALOG_QUANTITY'] > 0
+                    && $actualItem['CATALOG_QUANTITY_TRACE'] === 'Y'
+                    && $actualItem['CATALOG_CAN_BUY_ZERO'] === 'N'
+                ) {
+                    ?>
+                    <div class="product-item-info-container product-item-hidden visually-hidden"
+                         id="<?= $itemIds['QUANTITY_LIMIT'] ?>">
+                        <div class="product-item-info-container-title text-muted">
+                            <?= $arParams['MESS_SHOW_MAX_QUANTITY'] ?>:
+                            <span class="product-item-quantity text-dark" data-entity="quantity-limit-value">
                                         <?
                                         if ($arParams['SHOW_MAX_QUANTITY'] === 'M') {
                                             if ((float)$actualItem['CATALOG_QUANTITY'] / $measureRatio >= $arParams['RELATIVE_QUANTITY_FACTOR']) {
@@ -339,72 +346,72 @@ if ($element = $res->GetNext()) {
                                         }
                                         ?>
                                     </span>
-                            </div>
-                        </div>
-                        <?
-                    }
-                }
-            }
-
-            break;
-
-        case 'quantity':
-            if (!$haveOffers) {
-                if ($actualItem['CAN_BUY'] && $arParams['USE_PRODUCT_QUANTITY']) {
-                    ?>
-                    <div class="product-item-info-container product-item-hidden visually-hidden"
-                         data-entity="quantity-block">
-                        <div class="product-item-amount">
-                            <div class="product-item-amount-field-container">
-                                    <span class="product-item-amount-field-btn-minus no-select"
-                                          id="<?= $itemIds['QUANTITY_DOWN'] ?>"></span>
-                                <div class="product-item-amount-field-block">
-                                    <input class="product-item-amount-field" id="<?= $itemIds['QUANTITY'] ?>"
-                                           type="number" name="<?= $arParams['PRODUCT_QUANTITY_VARIABLE'] ?>"
-                                           value="<?= $measureRatio ?>">
-                                    <span class="product-item-amount-description-container">
-                                            <span id="<?= $itemIds['QUANTITY_MEASURE'] ?>"><?= $actualItem['ITEM_MEASURE']['TITLE'] ?></span>
-                                            <span id="<?= $itemIds['PRICE_TOTAL'] ?>"></span>
-                                        </span>
-                                </div>
-                                <span class="product-item-amount-field-btn-plus no-select"
-                                      id="<?= $itemIds['QUANTITY_UP'] ?>"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <?
-                }
-            } elseif ($arParams['PRODUCT_DISPLAY_MODE'] === 'Y') {
-                if ($arParams['USE_PRODUCT_QUANTITY']) {
-                    ?>
-                    <div class="product-item-info-container product-item-hidden" data-entity="quantity-block">
-                        <div class="product-item-amount">
-                            <div class="product-item-amount-field-container">
-                                    <span class="product-item-amount-field-btn-minus no-select"
-                                          id="<?= $itemIds['QUANTITY_DOWN'] ?>"></span>
-                                <div class="product-item-amount-field-block">
-                                    <input class="product-item-amount-field" id="<?= $itemIds['QUANTITY'] ?>"
-                                           type="number" name="<?= $arParams['PRODUCT_QUANTITY_VARIABLE'] ?>"
-                                           value="<?= $measureRatio ?>">
-                                    <span class="product-item-amount-description-container">
-                                            <span id="<?= $itemIds['QUANTITY_MEASURE'] ?>"><?= $actualItem['ITEM_MEASURE']['TITLE'] ?></span>
-                                            <span id="<?= $itemIds['PRICE_TOTAL'] ?>"></span>
-                                        </span>
-                                </div>
-                                <span class="product-item-amount-field-btn-plus no-select"
-                                      id="<?= $itemIds['QUANTITY_UP'] ?>"></span>
-                            </div>
                         </div>
                     </div>
                     <?
                 }
             }
+        }
 
-            break;
+        break;
 
-        case 'buttons':
-        ?>
-    </div>
+    case 'quantity':
+        if (!$haveOffers) {
+            if ($actualItem['CAN_BUY'] && $arParams['USE_PRODUCT_QUANTITY']) {
+                ?>
+                <div class="product-item-info-container product-item-hidden visually-hidden"
+                     data-entity="quantity-block">
+                    <div class="product-item-amount">
+                        <div class="product-item-amount-field-container">
+                                    <span class="product-item-amount-field-btn-minus no-select"
+                                          id="<?= $itemIds['QUANTITY_DOWN'] ?>"></span>
+                            <div class="product-item-amount-field-block">
+                                <input class="product-item-amount-field" id="<?= $itemIds['QUANTITY'] ?>"
+                                       type="number" name="<?= $arParams['PRODUCT_QUANTITY_VARIABLE'] ?>"
+                                       value="<?= $measureRatio ?>">
+                                <span class="product-item-amount-description-container">
+                                            <span id="<?= $itemIds['QUANTITY_MEASURE'] ?>"><?= $actualItem['ITEM_MEASURE']['TITLE'] ?></span>
+                                            <span id="<?= $itemIds['PRICE_TOTAL'] ?>"></span>
+                                        </span>
+                            </div>
+                            <span class="product-item-amount-field-btn-plus no-select"
+                                  id="<?= $itemIds['QUANTITY_UP'] ?>"></span>
+                        </div>
+                    </div>
+                </div>
+                <?
+            }
+        } elseif ($arParams['PRODUCT_DISPLAY_MODE'] === 'Y') {
+            if ($arParams['USE_PRODUCT_QUANTITY']) {
+                ?>
+                <div class="product-item-info-container product-item-hidden" data-entity="quantity-block">
+                    <div class="product-item-amount">
+                        <div class="product-item-amount-field-container">
+                                    <span class="product-item-amount-field-btn-minus no-select"
+                                          id="<?= $itemIds['QUANTITY_DOWN'] ?>"></span>
+                            <div class="product-item-amount-field-block">
+                                <input class="product-item-amount-field" id="<?= $itemIds['QUANTITY'] ?>"
+                                       type="number" name="<?= $arParams['PRODUCT_QUANTITY_VARIABLE'] ?>"
+                                       value="<?= $measureRatio ?>">
+                                <span class="product-item-amount-description-container">
+                                            <span id="<?= $itemIds['QUANTITY_MEASURE'] ?>"><?= $actualItem['ITEM_MEASURE']['TITLE'] ?></span>
+                                            <span id="<?= $itemIds['PRICE_TOTAL'] ?>"></span>
+                                        </span>
+                            </div>
+                            <span class="product-item-amount-field-btn-plus no-select"
+                                  id="<?= $itemIds['QUANTITY_UP'] ?>"></span>
+                        </div>
+                    </div>
+                </div>
+                <?
+            }
+        }
+
+        break;
+
+    case 'buttons':
+    ?>
+</div>
     <div class="product-item-info-container" data-entity="buttons-block">
         <?
         if (!$haveOffers) {

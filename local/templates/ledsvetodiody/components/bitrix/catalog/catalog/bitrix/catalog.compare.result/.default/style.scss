@@ -173,6 +173,12 @@
         opacity: 1
       }
     }
+
+    @include dark-team{
+      @include hover{
+        background: var(--color-gray);
+      }
+    }
   }
 
   .prop-value {
@@ -189,6 +195,13 @@
 
 .bx_compare .table_compare table tr:nth-child(odd) {
   background: #f9f9f9;
+
+  @include dark-team{
+    .prop-name,
+    .prop-value{
+      color: var(--color-dark);
+    }
+  }
 }
 
 .bx_compare .table_compare table tr td:first-child {

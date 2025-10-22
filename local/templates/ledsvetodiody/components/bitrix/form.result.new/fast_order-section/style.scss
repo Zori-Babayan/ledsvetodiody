@@ -2,7 +2,7 @@
 
 .fast__order-form {
   max-width: 530px !important;
-  padding: 40px !important;
+  padding: fluid(40,15) !important;
   width: 100%;
   border-radius: var(--border-radius-l);
   box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);

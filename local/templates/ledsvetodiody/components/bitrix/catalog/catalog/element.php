@@ -702,3 +702,4 @@ $isSidebar = ($arParams['SIDEBAR_DETAIL_SHOW'] == 'Y' && !empty($arParams['SIDEB
 		</div>
 	<? endif ?>
 </div>
+

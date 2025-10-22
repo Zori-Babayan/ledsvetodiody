@@ -938,11 +938,12 @@ html.is-dark-theme .bx_filter .bx_filter_param_label:has(input.active) {
 *
 */
 .bx_filter .bx_filter_popup_result {
-  position: fixed;
-  left: 20px; /* Изменено на left */
-  bottom: 20px;
-  z-index: 1000;
-  width: 170px;
+  position: absolute;
+  left: 20px; /* Изменено на left
+bottom: 20px;*/
+  z-index: 99;
+  width: 255px;
+  text-align: center;
   min-height: 57px;
   line-height: 22px;
   padding: 6px 20px 6px 20px;
@@ -950,8 +951,43 @@ html.is-dark-theme .bx_filter .bx_filter_param_label:has(input.active) {
   background: var(--color-bg);
   border-radius: 8px;
   transition: all 0.3s ease;
+}
+.bx_filter .bx_filter_popup_result .button {
+  width: 100%;
+  padding: 10px;
+  background: var(--color-dark);
+  color: var(--color-light);
+}
+@media (any-hover: hover) {
+  .bx_filter .bx_filter_popup_result .button:hover {
+    background: var(--color-light);
+    color: var(--color-dark);
+  }
+}
+@media (any-hover: none) {
+  .bx_filter .bx_filter_popup_result .button:active {
+    background: var(--color-light);
+    color: var(--color-dark);
+  }
+}
+html.is-dark-theme .bx_filter .bx_filter_popup_result .button {
+  background: var(--color-light);
+  color: var(--color-dark);
+}
+@media (any-hover: hover) {
+  html.is-dark-theme .bx_filter .bx_filter_popup_result .button:hover {
+    background: var(--color-dark);
+    color: var(--color-light);
+  }
+}
+@media (any-hover: none) {
+  html.is-dark-theme .bx_filter .bx_filter_popup_result .button:active {
+    background: var(--color-dark);
+    color: var(--color-light);
+  }
+}
+.bx_filter .bx_filter_popup_result {
   /* Кнопка закрытия */
-  /* Класс для скрытия виджета */
 }
 .bx_filter .bx_filter_popup_result .close-btn {
   position: absolute;
@@ -988,12 +1024,13 @@ html.is-dark-theme .bx_filter .bx_filter_param_label:has(input.active) {
 }
 .bx_filter .bx_filter_popup_result a {
   color: var(--c4);
-  text-decoration: underline;
-  display: block;
 }
 .bx_filter .bx_filter_popup_result:hover {
   transform: translateY(-2px);
   box-shadow: 0px 4px 15px rgba(153, 153, 153, 0.4);
+}
+.bx_filter .bx_filter_popup_result {
+  /* Класс для скрытия виджета */
 }
 .bx_filter .bx_filter_popup_result.hidden {
   transform: translateX(-100%);
@@ -1024,7 +1061,7 @@ html.is-dark-theme .bx_filter .bx_filter_param_label:has(input.active) {
 }
 
 .bx_filter .bx_filter_popup_result.left {
-  right: 102%;
+  left: 102%;
 }
 
 .bx_filter .bx_filter_popup_result.right .arrow {

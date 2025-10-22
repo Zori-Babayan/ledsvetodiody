@@ -3,7 +3,7 @@
 
 .selectLamp_page-form {
   box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.15);
-  padding: 40px;
+  padding: fluid(40,15);
   background-color: var(--color-light-gray);
   border-radius: var(--border-radius-l);
   max-width: 1030px;

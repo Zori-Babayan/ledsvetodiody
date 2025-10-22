@@ -6,11 +6,16 @@
         <? if (!empty($arResult)): ?>
             <?
             $currentUrl = $APPLICATION->GetCurPage(); // Получаем текущий URL
+
+            $urlParts = explode('/', $currentUrl);
+            // Получаем первые два сегмента после пустого элемента
+            $basePath = '/' . $urlParts[1] . '/' . $urlParts[2] . '/';
+
             $previousLevel = 0;
             foreach ($arResult as $arItem): ?>
                 <? if ($arItem["DEPTH_LEVEL"] == 1): ?>
                     <div class="emotions-slider__slide swiper-slide">
-                        <div class="emotions-slider__item emotions-slider-item<?= ($currentUrl == $arItem["LINK"]) ? ' active' : '' ?>">
+                        <div class="emotions-slider__item emotions-slider-item<?= ($basePath == $arItem["LINK"]) ? ' active' : '' ?>">
                             <a href="<?= $arItem["LINK"] ?>"><?= $arItem["TEXT"] ?></a>
                         </div>
                     </div>

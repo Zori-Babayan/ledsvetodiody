@@ -156,6 +156,16 @@
     opacity: 1;
   }
 }
+@media (any-hover: hover) {
+  html.is-dark-theme .bx_compare .table_compare tr:nth-child(n+3):hover {
+    background: var(--color-gray);
+  }
+}
+@media (any-hover: none) {
+  html.is-dark-theme .bx_compare .table_compare tr:nth-child(n+3):active {
+    background: var(--color-gray);
+  }
+}
 .bx_compare .table_compare .prop-value {
   font-weight: 600;
   color: var(--color-text);
@@ -167,6 +177,10 @@
 
 .bx_compare .table_compare table tr:nth-child(odd) {
   background: #f9f9f9;
+}
+html.is-dark-theme .bx_compare .table_compare table tr:nth-child(odd) .prop-name,
+html.is-dark-theme .bx_compare .table_compare table tr:nth-child(odd) .prop-value {
+  color: var(--color-dark);
 }
 
 .bx_compare .table_compare table tr td a:hover {
